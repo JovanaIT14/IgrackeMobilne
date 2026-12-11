@@ -10,7 +10,7 @@ void main() {
       'plush-bear',
     );
     expect(
-      queryCatalog(demoProducts, query: 'MAGNETNIM spojnicama').single.id,
+      queryCatalog(demoProducts, query: 'LOKOMOTIVE vagona').single.id,
       'wooden-train',
     );
     expect(queryCatalog(demoProducts, query: 'bez rezultata'), isEmpty);

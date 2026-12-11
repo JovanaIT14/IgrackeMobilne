@@ -3,21 +3,14 @@ import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 import '../constants/product_categories.dart';
 import '../models/product_model.dart';
+import '../screens/product_details_screen.dart';
+import '../utils/price_formatter.dart';
 import 'local_asset_visual.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({super.key, required this.product});
 
   final ProductModel product;
-
-  String get _priceLabel {
-    final parts = product.price.toStringAsFixed(2).split('.');
-    final amount = parts.first.replaceAllMapped(
-      RegExp(r'\B(?=(\d{3})+(?!\d))'),
-      (_) => '.',
-    );
-    return parts.last == '00' ? '$amount RSD' : '$amount,${parts.last} RSD';
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,60 +25,70 @@ class ProductCard extends StatelessWidget {
 
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AspectRatio(
-            aspectRatio: 1,
-            child: ColoredBox(
-              color: AppColors.cream,
-              child: LocalAssetVisual(
-                path: product.imagePath,
-                fit: BoxFit.cover,
-                alignment: switch (product.id) {
-                  'plush-bear' || 'counting-abacus' => Alignment.bottomCenter,
-                  'plush-rabbit' => const Alignment(0, -0.2),
-                  _ => Alignment.center,
-                },
-                fallback: Center(
-                  child: Icon(
-                    category?.icon ?? Icons.toys_outlined,
-                    color: AppColors.mutedText,
-                    size: 34,
+      child: InkWell(
+        onTap: () => Navigator.of(context).push<void>(
+          MaterialPageRoute(
+            builder: (_) => ProductDetailsScreen(productId: product.id),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AspectRatio(
+              aspectRatio: 1,
+              child: ColoredBox(
+                color: AppColors.cream,
+                child: LocalAssetVisual(
+                  path: product.imagePath,
+                  fit: BoxFit.cover,
+                  alignment: switch (product.id) {
+                    'plush-bear' || 'counting-abacus' => Alignment.bottomCenter,
+                    'plush-rabbit' => const Alignment(0, -0.2),
+                    _ => Alignment.center,
+                  },
+                  fallback: Center(
+                    child: Icon(
+                      category?.icon ?? Icons.toys_outlined,
+                      color: AppColors.mutedText,
+                      size: 34,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: titleHeight,
-                  child: Text(
-                    product.title,
-                    style: titleStyle,
-                    strutStyle: StrutStyle.fromTextStyle(
-                      titleStyle,
-                      forceStrutHeight: true,
+            Padding(
+              padding: const EdgeInsets.all(10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    height: titleHeight,
+                    child: Text(
+                      product.title,
+                      style: titleStyle,
+                      strutStyle: StrutStyle.fromTextStyle(
+                        titleStyle,
+                        forceStrutHeight: true,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
                   ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  _priceLabel,
-                  style: text.labelLarge?.copyWith(color: AppColors.purple),
-                ),
-                const SizedBox(height: 7),
-                _ProductTags(ageGroup: product.ageGroup, available: available),
-              ],
+                  const SizedBox(height: 3),
+                  Text(
+                    formatPrice(product.price),
+                    style: text.labelLarge?.copyWith(color: AppColors.purple),
+                  ),
+                  const SizedBox(height: 7),
+                  _ProductTags(
+                    ageGroup: product.ageGroup,
+                    available: available,
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

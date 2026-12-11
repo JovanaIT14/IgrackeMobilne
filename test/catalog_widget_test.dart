@@ -58,7 +58,7 @@ void main() {
 
       await _tap(tester, find.byTooltip('Obriši pretragu'));
       expect(_catalogCards, findsNWidgets(2));
-      await tester.enterText(search, 'MAGNETNIM');
+      await tester.enterText(search, 'LOKOMOTIVE');
       await tester.pumpAndSettle();
       expect(_catalogCards, findsOneWidget);
       expect(

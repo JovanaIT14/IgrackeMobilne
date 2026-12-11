@@ -4,8 +4,7 @@ const demoProducts = <ProductModel>[
   ProductModel(
     id: 'plush-bear',
     title: 'Plišani medvjedić',
-    description:
-        'Mekani medvjedić sa izvezenim detaljima, pogodan za pranje u mašini.',
+    description: 'Mekana plišana igračka za djecu, pogodna za igru i spavanje.',
     price: 1590,
     category: 'Plišane igračke',
     imagePath: 'assets/images/products/plush_bear.webp',
@@ -16,7 +15,7 @@ const demoProducts = <ProductModel>[
   ProductModel(
     id: 'plush-rabbit',
     title: 'Plišani zec',
-    description: 'Plišani zec s dugim ušima i mekanim šapama.',
+    description: 'Mekana igračka u obliku zeca sa dugim ušima.',
     price: 1890,
     category: 'Plišane igračke',
     imagePath: 'assets/images/products/plush_rabbit.webp',
@@ -26,8 +25,7 @@ const demoProducts = <ProductModel>[
   ProductModel(
     id: 'wooden-blocks',
     title: 'Set drvenih kocki',
-    description:
-        'Komplet od 40 drvenih kocki za gradnju tornjeva, mostova i kućica.',
+    description: 'Set kocki različitih oblika i veličina koji podstiče kreativnost i razvoj motorike kod djece.',
     price: 2690,
     category: 'Kocke i slagalice',
     imagePath: 'assets/images/products/wooden_blocks.webp',
@@ -38,7 +36,7 @@ const demoProducts = <ProductModel>[
   ProductModel(
     id: 'forest-puzzle',
     title: 'Dječija slagalica',
-    description: 'Drvena slagalica s pet velikih dijelova u obliku građevinskih vozila. Svaki dio se umeće u odgovarajuće mjesto na ploči.',
+    description: 'Drvena slagalica sa motivima vozila koja pomaže djeci u prepoznavanju oblika i razvoju koordinacije.',
     price: 1190,
     category: 'Kocke i slagalice',
     imagePath: 'assets/images/products/forest_puzzle.webp',
@@ -48,7 +46,8 @@ const demoProducts = <ProductModel>[
   ProductModel(
     id: 'cloth-doll',
     title: 'Heklana igračka',
-    description: 'Mekana heklana lutkica u haljinici.',
+    description:
+        'Heklana lutka od mekanog materijala namijenjena dječijoj igri.',
     price: 2290,
     category: 'Lutke i figure',
     imagePath: 'assets/images/products/cloth_doll.webp',
@@ -58,7 +57,7 @@ const demoProducts = <ProductModel>[
   ProductModel(
     id: 'farm-figures',
     title: 'Figure životinja',
-    description: 'Figure kokošaka, pijetla i patke s ogradom.',
+    description: 'Set figura domaćih životinja za igru i upoznavanje životinjskog svijeta.',
     price: 1750,
     category: 'Lutke i figure',
     imagePath: 'assets/images/products/farm_figures.webp',
@@ -68,7 +67,7 @@ const demoProducts = <ProductModel>[
   ProductModel(
     id: 'wooden-train',
     title: 'Drveni voz',
-    description: 'Lokomotiva i dva vagona s magnetnim spojnicama koje djeca mogu sama povezati.',
+    description: 'Drvena igračka koja se sastoji od lokomotive i dva vagona.',
     price: 2490,
     category: 'Vozila',
     imagePath: 'assets/images/products/wooden_train.webp',
@@ -79,7 +78,7 @@ const demoProducts = <ProductModel>[
   ProductModel(
     id: 'fire-truck',
     title: 'Žuti autić',
-    description: 'Žuti kabriolet s pokretnim točkovima.',
+    description: 'Model automobila sa otvorenim krovom, namijenjen igri i kolekcionarstvu.',
     price: 1990,
     category: 'Vozila',
     imagePath: 'assets/images/products/fire_truck.webp',
@@ -90,7 +89,7 @@ const demoProducts = <ProductModel>[
     id: 'memory-garden',
     title: 'Drveni šah',
     description:
-        'Šahovska tabla sa svijetlim i tamnim drvenim figurama za dva igrača.',
+        'Klasični šahovski set sa drvenom tablom i figurama za dva igrača.',
     price: 1390,
     category: 'Društvene igre',
     imagePath: 'assets/images/products/memory_garden.webp',
@@ -100,7 +99,7 @@ const demoProducts = <ProductModel>[
   ProductModel(
     id: 'island-adventure',
     title: 'Društvena igra',
-    description: 'Igra na tabli s kockicom i figuricama.',
+    description: 'Društvena igra sa jednostavnim pravilima, namijenjena zajedničkoj igri djece i odraslih.',
     price: 3150,
     category: 'Društvene igre',
     imagePath: 'assets/images/products/island_adventure.webp',
@@ -110,8 +109,7 @@ const demoProducts = <ProductModel>[
   ProductModel(
     id: 'counting-abacus',
     title: 'Drvena računaljka',
-    description:
-        'Računaljka s obojenim perlama za prve vježbe brojanja i sabiranja.',
+    description: 'Edukativna igračka koja djeci olakšava učenje brojanja, sabiranja i oduzimanja.',
     price: 2190,
     category: 'Edukativne igračke',
     imagePath: 'assets/images/products/counting_abacus.webp',
@@ -122,7 +120,7 @@ const demoProducts = <ProductModel>[
   ProductModel(
     id: 'magnifier-kit',
     title: 'Dječija lupa',
-    description: 'Ručna lupa za posmatranje listova i kamenčića.',
+    description: 'Lupa namijenjena istraživanju prirode i posmatranju biljaka, insekata i drugih sitnih predmeta.',
     price: 2890,
     category: 'Edukativne igračke',
     imagePath: 'assets/images/products/magnifier_kit.webp',
