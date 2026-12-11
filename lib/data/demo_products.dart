@@ -3,7 +3,7 @@ import '../models/product_model.dart';
 const demoProducts = <ProductModel>[
   ProductModel(
     id: 'plush-bear',
-    title: 'Plišani medo Ogi',
+    title: 'Plišani medvjedić',
     description:
         'Mekani medvjedić sa izvezenim detaljima, pogodan za pranje u mašini.',
     price: 1590,
@@ -14,9 +14,8 @@ const demoProducts = <ProductModel>[
   ),
   ProductModel(
     id: 'plush-rabbit',
-    title: 'Plišani zeka Mili',
-    description:
-        'Zeka dugih ušiju i mekanih šapa, lagan za nošenje u vrtić ili na put.',
+    title: 'Plišani zec',
+    description: 'Plišani zec s dugim ušima i mekanim šapama.',
     price: 1890,
     category: 'Plišane igračke',
     imagePath: 'assets/images/products/plush_rabbit.webp',
@@ -25,7 +24,7 @@ const demoProducts = <ProductModel>[
   ),
   ProductModel(
     id: 'wooden-blocks',
-    title: 'Drvene kocke Grad',
+    title: 'Set drvenih kocki',
     description:
         'Komplet od 40 drvenih kocki za gradnju tornjeva, mostova i kućica.',
     price: 2690,
@@ -36,18 +35,18 @@ const demoProducts = <ProductModel>[
   ),
   ProductModel(
     id: 'forest-puzzle',
-    title: 'Slagalica Šumska družina',
-    description: 'Slagalica od 48 dijelova sa ilustracijom šumskih životinja.',
+    title: 'Dječija slagalica',
+    description: 'Drvena slagalica s pet velikih dijelova u obliku građevinskih vozila. Svaki dio se umeće u odgovarajuće mjesto na ploči.',
     price: 1190,
     category: 'Kocke i slagalice',
     imagePath: 'assets/images/products/forest_puzzle.webp',
     stockQuantity: 22,
-    ageGroup: '4+',
+    ageGroup: '3+',
   ),
   ProductModel(
     id: 'cloth-doll',
-    title: 'Platnena lutka Una',
-    description: 'Mekana lutka s haljinom koja se skida, za igru presvlačenja i izmišljanje priča.',
+    title: 'Platnena lutka',
+    description: 'Mekana platnena lutka s haljinom koja se može skinuti.',
     price: 2290,
     category: 'Lutke i figure',
     imagePath: 'assets/images/products/cloth_doll.webp',
@@ -56,7 +55,7 @@ const demoProducts = <ProductModel>[
   ),
   ProductModel(
     id: 'farm-figures',
-    title: 'Figure Životinje sa farme',
+    title: 'Set figura domaćih životinja',
     description:
         'Šest figura domaćih životinja za pravljenje male farme i igru uloga.',
     price: 1750,
@@ -67,7 +66,7 @@ const demoProducts = <ProductModel>[
   ),
   ProductModel(
     id: 'wooden-train',
-    title: 'Drveni voz Dunav',
+    title: 'Drveni voz',
     description: 'Lokomotiva i dva vagona s magnetnim spojnicama koje djeca mogu sama povezati.',
     price: 2490,
     category: 'Vozila',
@@ -77,9 +76,9 @@ const demoProducts = <ProductModel>[
   ),
   ProductModel(
     id: 'fire-truck',
-    title: 'Vatrogasno vozilo Iskra',
+    title: 'Vatrogasni kamion',
     description:
-        'Vozilo na slobodnim točkovima s ljestvama koje se podižu i okreću.',
+        'Kamion s pokretnim točkovima i ljestvama koje se podižu i okreću.',
     price: 1990,
     category: 'Vozila',
     imagePath: 'assets/images/products/fire_truck.webp',
@@ -88,7 +87,7 @@ const demoProducts = <ProductModel>[
   ),
   ProductModel(
     id: 'memory-garden',
-    title: 'Igra memorije Bašta',
+    title: 'Igra memorije',
     description:
         'Trideset dvije kartice s motivima iz bašte za pronalaženje parova.',
     price: 1390,
@@ -99,7 +98,7 @@ const demoProducts = <ProductModel>[
   ),
   ProductModel(
     id: 'island-adventure',
-    title: 'Društvena igra Ostrvska avantura',
+    title: 'Avanturistička društvena igra',
     description: 'Igra za dva do četiri igrača u kojoj se na mapi traže dijelovi izgubljenog kompasa.',
     price: 3150,
     category: 'Društvene igre',
@@ -109,7 +108,7 @@ const demoProducts = <ProductModel>[
   ),
   ProductModel(
     id: 'counting-abacus',
-    title: 'Drvena računaljka Duga',
+    title: 'Drvena računaljka',
     description:
         'Računaljka s obojenim perlama za prve vježbe brojanja i sabiranja.',
     price: 2190,
@@ -120,7 +119,7 @@ const demoProducts = <ProductModel>[
   ),
   ProductModel(
     id: 'magnifier-kit',
-    title: 'Komplet Mali istraživač',
+    title: 'Dječiji istraživački set',
     description: 'Lupa i kartice sa zadacima za posmatranje listova, insekata i kamenčića.',
     price: 2890,
     category: 'Edukativne igračke',

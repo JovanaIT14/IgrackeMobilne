@@ -15,6 +15,7 @@ class RootScreen extends StatefulWidget {
 class _RootScreenState extends State<RootScreen> {
   final _pageController = PageController();
   int _selectedIndex = 0;
+  String? _selectedCategory;
 
   @override
   void dispose() {
@@ -22,8 +23,15 @@ class _RootScreenState extends State<RootScreen> {
     super.dispose();
   }
 
-  void _selectDestination(int index) {
-    setState(() => _selectedIndex = index);
+  void _openCatalog([String? category]) {
+    _selectDestination(1, category: category);
+  }
+
+  void _selectDestination(int index, {String? category}) {
+    setState(() {
+      _selectedIndex = index;
+      if (index == 1) _selectedCategory = category;
+    });
     _pageController.jumpToPage(index);
   }
 
@@ -35,11 +43,14 @@ class _RootScreenState extends State<RootScreen> {
         child: PageView(
           controller: _pageController,
           physics: const NeverScrollableScrollPhysics(),
-          children: const [
-            HomeScreen(),
-            SearchScreen(),
-            CartScreen(),
-            ProfileScreen(),
+          children: [
+            HomeScreen(
+              onOpenCatalog: _openCatalog,
+              onSelectCategory: _openCatalog,
+            ),
+            SearchScreen(selectedCategory: _selectedCategory),
+            const CartScreen(),
+            const ProfileScreen(),
           ],
         ),
       ),

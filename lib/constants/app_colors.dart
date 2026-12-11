@@ -4,6 +4,9 @@ abstract final class AppColors {
   static const lavender = Color(0xFFB9A4E3);
   static const pink = Color(0xFFF6DCE5);
   static const mint = Color(0xFFDCEDE3);
+  static const lightLavender = Color(0xFFEDE5F7);
+  static const lightPink = Color(0xFFFAEDF1);
+  static const lightMint = Color(0xFFEDF5EF);
   static const cream = Color(0xFFFFF9F2);
   static const white = Color(0xFFFFFFFF);
   static const text = Color(0xFF40364D);
