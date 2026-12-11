@@ -5,7 +5,7 @@ import '../constants/product_categories.dart';
 import '../providers/products_provider.dart';
 import '../widgets/home/category_card.dart';
 import '../widgets/home/home_header.dart';
-import '../widgets/home/home_search_bar.dart';
+import '../widgets/home/promotional_banner.dart';
 import '../widgets/home/promotional_carousel.dart';
 import '../widgets/product_card.dart';
 import '../widgets/section_header.dart';
@@ -14,10 +14,12 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({
     super.key,
     required this.onOpenCatalog,
+    required this.onPromotion,
     required this.onSelectCategory,
   });
 
   final VoidCallback onOpenCatalog;
+  final ValueChanged<HomePromotion> onPromotion;
   final ValueChanged<String> onSelectCategory;
 
   @override
@@ -37,10 +39,8 @@ class HomeScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const HomeHeader(),
-                  const SizedBox(height: 14),
-                  HomeSearchBar(onTap: onOpenCatalog),
-                  const SizedBox(height: 16),
-                  PromotionalCarousel(onOpenCatalog: onOpenCatalog),
+                  const SizedBox(height: 20),
+                  PromotionalCarousel(onPromotion: onPromotion),
                   const SectionHeader(title: 'Kategorije'),
                   const SizedBox(height: 12),
                   LayoutBuilder(

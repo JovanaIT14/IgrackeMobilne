@@ -8,6 +8,7 @@ class ProductModel {
     required this.imagePath,
     required this.stockQuantity,
     required this.ageGroup,
+    this.isRecommended = false,
   });
 
   final String id;
@@ -18,6 +19,7 @@ class ProductModel {
   final String imagePath;
   final int stockQuantity;
   final String ageGroup;
+  final bool isRecommended;
 
   ProductModel copyWith({
     String? id,
@@ -28,6 +30,7 @@ class ProductModel {
     String? imagePath,
     int? stockQuantity,
     String? ageGroup,
+    bool? isRecommended,
   }) {
     return ProductModel(
       id: id ?? this.id,
@@ -38,6 +41,7 @@ class ProductModel {
       imagePath: imagePath ?? this.imagePath,
       stockQuantity: stockQuantity ?? this.stockQuantity,
       ageGroup: ageGroup ?? this.ageGroup,
+      isRecommended: isRecommended ?? this.isRecommended,
     );
   }
 }

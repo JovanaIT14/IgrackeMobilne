@@ -1,12 +1,14 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../constants/app_colors.dart';
 import 'promotional_banner.dart';
 
 class PromotionalCarousel extends StatefulWidget {
-  const PromotionalCarousel({super.key, required this.onOpenCatalog});
+  const PromotionalCarousel({super.key, required this.onPromotion});
 
-  final VoidCallback onOpenCatalog;
+  final ValueChanged<HomePromotion> onPromotion;
 
   @override
   State<PromotionalCarousel> createState() => _PromotionalCarouselState();
@@ -34,6 +36,8 @@ class _PromotionalCarouselState extends State<PromotionalCarousel> {
     final layout = PromotionalBanner.layoutFor(context, width);
     final scaler = MediaQuery.textScalerOf(context);
     final text = Theme.of(context).textTheme;
+    final titleStyle = layout.compact ? text.titleLarge : text.headlineMedium;
+    const actionPadding = PromotionalBanner.actionPadding;
 
     double measure(String value, TextStyle? style, double maxWidth) {
       final painter = TextPainter(
@@ -49,19 +53,20 @@ class _PromotionalCarouselState extends State<PromotionalCarousel> {
     var height = layout.compact ? 210.0 : 290.0;
     for (final promotion in HomePromotion.values) {
       final actionHeight =
-          measure(promotion.action, text.labelLarge, layout.textWidth - 24) +
-          16;
-      final contentHeight =
           measure(
-            promotion.title,
-            layout.compact ? text.titleLarge : text.headlineMedium,
-            layout.textWidth,
+            promotion.action,
+            text.labelLarge,
+            layout.textWidth - actionPadding.horizontal,
           ) +
+          actionPadding.vertical;
+      final contentHeight =
+          measure(promotion.title, titleStyle, layout.textWidth) +
           measure(promotion.description, text.bodyMedium, layout.textWidth) +
-          15 +
-          (actionHeight < 48 ? 48 : actionHeight) +
+          PromotionalBanner.titleGap +
+          PromotionalBanner.actionGap +
+          math.max(actionHeight, PromotionalBanner.actionMinSize.height) +
           2 * layout.padding;
-      if (contentHeight > height) height = contentHeight;
+      height = math.max(height, contentHeight);
     }
     return height;
   }
@@ -77,7 +82,7 @@ class _PromotionalCarouselState extends State<PromotionalCarousel> {
             onPageChanged: (index) => setState(() => _selectedIndex = index),
             itemBuilder: (context, index) => PromotionalBanner(
               promotion: HomePromotion.values[index],
-              onTap: widget.onOpenCatalog,
+              onTap: () => widget.onPromotion(HomePromotion.values[index]),
             ),
           ),
         ),

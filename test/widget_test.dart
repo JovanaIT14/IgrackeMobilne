@@ -15,6 +15,7 @@ void main() {
     await tester.pumpWidget(const MyApp());
 
     expect(find.text('Toyland'), findsOneWidget);
+    expect(find.text('Pretražite igračke'), findsNothing);
     expect(
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
       0,
@@ -99,24 +100,16 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Pretražite igračke'));
-    await tester.pumpAndSettle();
-    expect(
-      tester.widget<SearchScreen>(find.byType(SearchScreen)).selectedCategory,
-      isNull,
-    );
-
-    await tester.tap(find.text('Početna'));
-    await tester.pumpAndSettle();
     final category = find.widgetWithText(CategoryCard, 'Vozila');
     await tester.ensureVisible(category);
     await tester.tap(category);
     await tester.pumpAndSettle();
     expect(
-      tester.widget<SearchScreen>(find.byType(SearchScreen)).selectedCategory,
+      tester.widget<SearchScreen>(find.byType(SearchScreen)).initialCategory,
       'Vozila',
     );
     expect(find.text('Vozila').hitTestable(), findsOneWidget);
+    expect(find.text('Pronađeno proizvoda: 2'), findsOneWidget);
 
     await tester.tap(find.text('Početna'));
     await tester.pumpAndSettle();
@@ -124,7 +117,7 @@ void main() {
     await tester.tap(find.text('Vidi sve'));
     await tester.pumpAndSettle();
     expect(
-      tester.widget<SearchScreen>(find.byType(SearchScreen)).selectedCategory,
+      tester.widget<SearchScreen>(find.byType(SearchScreen)).initialCategory,
       isNull,
     );
   });

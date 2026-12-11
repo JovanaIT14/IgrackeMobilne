@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../models/catalog_filters.dart';
+import '../widgets/home/promotional_banner.dart';
 import 'cart_screen.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
@@ -15,7 +17,9 @@ class RootScreen extends StatefulWidget {
 class _RootScreenState extends State<RootScreen> {
   final _pageController = PageController();
   int _selectedIndex = 0;
-  String? _selectedCategory;
+  int _catalogRequest = 0;
+  String? _initialCategory;
+  CatalogPromotion? _initialPromotion;
 
   @override
   void dispose() {
@@ -23,15 +27,29 @@ class _RootScreenState extends State<RootScreen> {
     super.dispose();
   }
 
-  void _openCatalog([String? category]) {
-    _selectDestination(1, category: category);
+  void _openCatalog({String? category, CatalogPromotion? promotion}) {
+    setState(() {
+      _catalogRequest++;
+      _initialCategory = category;
+      _initialPromotion = promotion;
+    });
+    _selectDestination(1);
   }
 
-  void _selectDestination(int index, {String? category}) {
-    setState(() {
-      _selectedIndex = index;
-      if (index == 1) _selectedCategory = category;
-    });
+  void _openPromotion(HomePromotion promotion) {
+    _openCatalog(
+      promotion: switch (promotion) {
+        HomePromotion.imagination => null,
+        HomePromotion.learning => CatalogPromotion.learning,
+        HomePromotion.gifts => CatalogPromotion.gifts,
+      },
+    );
+  }
+
+  void _selectDestination(int index) {
+    if (_selectedIndex == index) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() => _selectedIndex = index);
     _pageController.jumpToPage(index);
   }
 
@@ -46,9 +64,14 @@ class _RootScreenState extends State<RootScreen> {
           children: [
             HomeScreen(
               onOpenCatalog: _openCatalog,
-              onSelectCategory: _openCatalog,
+              onPromotion: _openPromotion,
+              onSelectCategory: (category) => _openCatalog(category: category),
             ),
-            SearchScreen(selectedCategory: _selectedCategory),
+            SearchScreen(
+              key: ValueKey(_catalogRequest),
+              initialCategory: _initialCategory,
+              initialPromotion: _initialPromotion,
+            ),
             const CartScreen(),
             const ProfileScreen(),
           ],

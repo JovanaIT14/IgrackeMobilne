@@ -55,6 +55,15 @@ class PromotionalBanner extends StatelessWidget {
     required this.onTap,
   });
 
+  static const titleGap = 6.0;
+  static const actionGap = 9.0;
+  static const actionPadding = EdgeInsets.symmetric(
+    horizontal: 12,
+    vertical: 8,
+  );
+  static const actionMinSize = Size(48, 48);
+  static const _visualGap = 10.0;
+
   final HomePromotion promotion;
   final VoidCallback onTap;
 
@@ -71,7 +80,7 @@ class PromotionalBanner extends StatelessWidget {
       showVisual: showVisual,
       padding: padding,
       textWidth: showVisual
-          ? (innerWidth - 10) * (compact ? 0.56 : 0.5)
+          ? (innerWidth - _visualGap) * (compact ? 0.56 : 0.5)
           : innerWidth,
     );
   }
@@ -106,16 +115,14 @@ class PromotionalBanner extends StatelessWidget {
                             ? text.titleLarge
                             : text.headlineMedium,
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: titleGap),
                       Text(promotion.description, style: text.bodyMedium),
-                      const SizedBox(height: 9),
+                      const SizedBox(height: actionGap),
                       FilledButton(
                         onPressed: onTap,
                         style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
-                          ),
+                          padding: actionPadding,
+                          minimumSize: actionMinSize,
                         ),
                         child: Text(
                           promotion.action,
@@ -126,7 +133,7 @@ class PromotionalBanner extends StatelessWidget {
                   ),
                 ),
                 if (layout.showVisual) ...[
-                  const SizedBox(width: 10),
+                  const SizedBox(width: _visualGap),
                   Expanded(
                     child: LocalAssetVisual(
                       path: promotion.imagePath,
