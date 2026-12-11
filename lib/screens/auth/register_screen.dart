@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../providers/user_provider.dart';
 import '../../utils/auth_validators.dart';
 import '../../widgets/auth/auth_form_layout.dart';
 import '../../widgets/auth/password_form_field.dart';
@@ -14,10 +16,16 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
+  final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
   @override
   void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -31,11 +39,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        const SnackBar(content: Text('Registracija će biti dostupna kasnije.')),
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    final registered = context.read<UserProvider>().register(
+      firstName: _firstNameController.text,
+      lastName: _lastNameController.text,
+      email: _emailController.text,
+      password: _passwordController.text,
+    );
+    if (!registered) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Nalog sa ovom email adresom već postoji.'),
+        ),
       );
+      return;
+    }
+
+    Navigator.of(context).pop();
   }
 
   @override
@@ -53,6 +74,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             TextFormField(
+              controller: _firstNameController,
               decoration: const InputDecoration(labelText: 'Ime'),
               textInputAction: TextInputAction.next,
               textCapitalization: TextCapitalization.words,
@@ -61,6 +83,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
             const SizedBox(height: 14),
             TextFormField(
+              controller: _lastNameController,
               decoration: const InputDecoration(labelText: 'Prezime'),
               textInputAction: TextInputAction.next,
               textCapitalization: TextCapitalization.words,
@@ -70,6 +93,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
             const SizedBox(height: 14),
             TextFormField(
+              controller: _emailController,
               decoration: const InputDecoration(labelText: 'Email adresa'),
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,

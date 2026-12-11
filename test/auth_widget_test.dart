@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
 import 'package:toyland/main.dart';
+import 'package:toyland/models/user_model.dart';
+import 'package:toyland/providers/user_provider.dart';
+import 'package:toyland/screens/admin/admin_screen.dart';
 import 'package:toyland/screens/auth/login_screen.dart';
 import 'package:toyland/screens/auth/register_screen.dart';
+import 'package:toyland/screens/product_details_screen.dart';
+import 'package:toyland/widgets/product_card.dart';
 
 Future<void> _tap(WidgetTester tester, Finder target) async {
   await tester.ensureVisible(target);
@@ -26,7 +32,97 @@ Future<void> _enter(WidgetTester tester, int index, String value) async {
 }
 
 void main() {
-  testWidgets('Prijava validira email i lozinku i prikazuje najavu', (
+  testWidgets(
+    'Kupac se prijavljuje bez obzira na velika slova i može se odjaviti',
+    (tester) async {
+      await _openFromProfile(tester, 'Prijavi se');
+      await _enter(tester, 0, 'KORISNIK@TOYLAND.RS');
+      await _enter(tester, 1, '123456');
+      await _tap(tester, find.widgetWithText(FilledButton, 'Prijavi se'));
+
+      expect(find.byType(LoginScreen), findsNothing);
+      expect(find.text('Marko Petrović'), findsOneWidget);
+      expect(find.text('korisnik@toyland.rs'), findsOneWidget);
+      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(AdminScreen), findsNothing);
+
+      await _tap(tester, find.text('Odjavi se'));
+      expect(find.text('Niste prijavljeni.'), findsOneWidget);
+      expect(find.text('Marko Petrović'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'Registracija odbija postojeći email bez obzira na velika slova',
+    (tester) async {
+      await _openFromProfile(tester, 'Registruj se');
+      await _enter(tester, 0, 'Ana');
+      await _enter(tester, 1, 'Anić');
+      await _enter(tester, 2, 'KORISNIK@Toyland.rs');
+      await _enter(tester, 3, '123456');
+      await _enter(tester, 4, '123456');
+      await _tap(tester, find.widgetWithText(FilledButton, 'Registruj se'));
+
+      expect(
+        find.text('Nalog sa ovom email adresom već postoji.'),
+        findsOneWidget,
+      );
+      final screen = find.byType(RegisterScreen);
+      expect(tester.element(screen).read<UserProvider>().isLoggedIn, isFalse);
+    },
+  );
+
+  testWidgets('Gost može otvoriti prijavu iz korpe', (tester) async {
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+    await _tap(tester, find.widgetWithText(NavigationDestination, 'Korpa'));
+    expect(
+      find.text('Za korištenje korpe potrebno je da se prijavite.'),
+      findsOneWidget,
+    );
+
+    await _tap(tester, find.text('Prijavi se'));
+    expect(find.byType(LoginScreen), findsOneWidget);
+    await _tap(tester, find.byType(BackButton));
+    expect(
+      find.text('Za korištenje korpe potrebno je da se prijavite.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets(
+    'Gost iz detalja otvara prijavu, a administrator dobija zaseban ekran',
+    (tester) async {
+      await tester.pumpWidget(const MyApp());
+      await tester.pumpAndSettle();
+      await _tap(tester, find.widgetWithText(ProductCard, 'Plišani medvjedić'));
+      expect(find.byType(ProductDetailsScreen), findsOneWidget);
+      await _tap(tester, find.text('Dodaj u korpu'));
+      expect(find.text('Potrebna je prijava'), findsOneWidget);
+      await _tap(tester, find.text('Prijavi se'));
+      expect(find.byType(LoginScreen), findsOneWidget);
+
+      await _enter(tester, 0, 'ADMIN@toyland.rs');
+      await _enter(tester, 1, 'admin123');
+      await _tap(tester, find.widgetWithText(FilledButton, 'Prijavi se'));
+      expect(find.text('Administratorski panel'), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
+      expect(
+        find.byType(ProductDetailsScreen, skipOffstage: false),
+        findsNothing,
+      );
+
+      await _tap(tester, find.text('Odjavi se'));
+      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(AdminScreen, skipOffstage: false), findsNothing);
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      expect(await navigator.maybePop(), isFalse);
+      await _tap(tester, find.widgetWithText(NavigationDestination, 'Profil'));
+      expect(find.text('Niste prijavljeni.'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Prijava validira unos i odbija neispravne podatke', (
     tester,
   ) async {
     await _openFromProfile(tester, 'Prijavi se');
@@ -47,7 +143,11 @@ void main() {
     await _enter(tester, 0, 'ana@example.com');
     await _enter(tester, 1, 'x');
     await _tap(tester, submit);
-    expect(find.text('Prijava će biti dostupna kasnije.'), findsOneWidget);
+    expect(
+      find.text('Email adresa ili lozinka nisu ispravni.'),
+      findsOneWidget,
+    );
+    expect(find.byType(LoginScreen), findsOneWidget);
   });
 
   testWidgets('Registracija provjerava svih pet polja i podudaranje lozinki', (
@@ -83,7 +183,19 @@ void main() {
 
     await _enter(tester, 4, '123456');
     await _tap(tester, submit);
-    expect(find.text('Registracija će biti dostupna kasnije.'), findsOneWidget);
+    expect(find.byType(RegisterScreen), findsNothing);
+    final profile = find.text('Ana Anić');
+    expect(profile, findsOneWidget);
+    expect(find.text('ana@example.com'), findsOneWidget);
+    final user = tester.element(profile).read<UserProvider>().currentUser;
+    expect(user?.role, UserRole.customer);
+
+    await _tap(tester, find.text('Odjavi se'));
+    await _tap(tester, find.text('Prijavi se'));
+    await _enter(tester, 0, 'ANA@example.com');
+    await _enter(tester, 1, '123456');
+    await _tap(tester, find.widgetWithText(FilledButton, 'Prijavi se'));
+    expect(profile, findsOneWidget);
   });
 
   testWidgets('Lozinke se mogu prikazati i ponovo sakriti u obje forme', (

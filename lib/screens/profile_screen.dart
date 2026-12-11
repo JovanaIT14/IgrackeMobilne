@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../constants/app_colors.dart';
+import '../providers/user_provider.dart';
 import 'auth/login_screen.dart';
 import 'auth/register_screen.dart';
 
@@ -9,6 +11,8 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final userProvider = context.watch<UserProvider>();
+    final user = userProvider.currentUser;
     final text = Theme.of(context).textTheme;
 
     return Center(
@@ -31,25 +35,44 @@ class ProfileScreen extends StatelessWidget {
                 style: text.headlineMedium,
               ),
               const SizedBox(height: 8),
-              Text(
-                'Niste prijavljeni.',
-                textAlign: TextAlign.center,
-                style: text.bodyLarge,
-              ),
-              const SizedBox(height: 24),
-              FilledButton(
-                onPressed: () => Navigator.of(context).push<void>(
-                  MaterialPageRoute(builder: (_) => const LoginScreen()),
+              if (user == null) ...[
+                Text(
+                  'Niste prijavljeni.',
+                  textAlign: TextAlign.center,
+                  style: text.bodyLarge,
                 ),
-                child: const Text('Prijavi se'),
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton(
-                onPressed: () => Navigator.of(context).push<void>(
-                  MaterialPageRoute(builder: (_) => const RegisterScreen()),
+                const SizedBox(height: 24),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute(builder: (_) => const LoginScreen()),
+                  ),
+                  child: const Text('Prijavi se'),
                 ),
-                child: const Text('Registruj se'),
-              ),
+                const SizedBox(height: 8),
+                OutlinedButton(
+                  onPressed: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute(builder: (_) => const RegisterScreen()),
+                  ),
+                  child: const Text('Registruj se'),
+                ),
+              ] else ...[
+                Text(
+                  user.fullName,
+                  textAlign: TextAlign.center,
+                  style: text.titleLarge,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  user.email,
+                  textAlign: TextAlign.center,
+                  style: text.bodyLarge,
+                ),
+                const SizedBox(height: 24),
+                OutlinedButton(
+                  onPressed: userProvider.logout,
+                  child: const Text('Odjavi se'),
+                ),
+              ],
             ],
           ),
         ),

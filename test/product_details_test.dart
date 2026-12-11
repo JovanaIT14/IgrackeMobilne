@@ -6,7 +6,9 @@ import 'package:toyland/data/demo_products.dart';
 import 'package:toyland/main.dart';
 import 'package:toyland/models/product_model.dart';
 import 'package:toyland/providers/products_provider.dart';
+import 'package:toyland/providers/user_provider.dart';
 import 'package:toyland/screens/product_details_screen.dart';
+import 'package:toyland/services/auth_service.dart';
 import 'package:toyland/services/products_service.dart';
 import 'package:toyland/widgets/local_asset_visual.dart';
 import 'package:toyland/widgets/product_card.dart';
@@ -34,8 +36,15 @@ Future<void> _openDetailsWithStock(WidgetTester tester, int stock) async {
   addTearDown(provider.dispose);
 
   await tester.pumpWidget(
-    ChangeNotifierProvider.value(
-      value: provider,
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: provider),
+        ChangeNotifierProvider(
+          create: (_) =>
+              UserProvider(AuthService())
+                ..login('korisnik@toyland.rs', '123456'),
+        ),
+      ],
       child: MaterialApp(
         theme: AppTheme.light,
         home: ProductDetailsScreen(productId: product.id),

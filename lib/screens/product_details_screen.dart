@@ -4,9 +4,11 @@ import 'package:provider/provider.dart';
 import '../constants/app_colors.dart';
 import '../constants/product_categories.dart';
 import '../providers/products_provider.dart';
+import '../providers/user_provider.dart';
 import '../utils/price_formatter.dart';
 import '../widgets/local_asset_visual.dart';
 import '../widgets/quantity_selector.dart';
+import 'auth/login_screen.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
   const ProductDetailsScreen({super.key, required this.productId});
@@ -20,7 +22,31 @@ class ProductDetailsScreen extends StatefulWidget {
 class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   int _quantity = 1;
 
-  void _showCartNotice() {
+  Future<void> _showCartNotice() async {
+    if (!context.read<UserProvider>().isLoggedIn) {
+      final openLogin = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Potrebna je prijava'),
+          content: const Text('Prijavite se da biste koristili korpu.'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: const Text('Nazad'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('Prijavi se'),
+            ),
+          ],
+        ),
+      );
+      if (openLogin == true && mounted) {
+        await Navigator.of(context)
+            .push<void>(MaterialPageRoute(builder: (_) => const LoginScreen()));
+      }
+      return;
+    }
     final messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
