@@ -53,4 +53,6 @@ class OrderModel {
   final OrderStatus status;
   final PaymentMethod paymentMethod;
   final bool isPaid;
+
+  String get displayNumber => id.startsWith('order-') ? id.substring(6) : id;
 }

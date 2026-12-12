@@ -73,7 +73,7 @@ class _RootScreenState extends State<RootScreen> {
               initialPromotion: _initialPromotion,
             ),
             CartScreen(onOpenCatalog: _openCatalog),
-            const ProfileScreen(),
+            ProfileScreen(onOpenCatalog: _openCatalog),
           ],
         ),
       ),
