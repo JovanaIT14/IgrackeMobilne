@@ -36,13 +36,13 @@ void main() {
     'Kupac se prijavljuje bez obzira na velika slova i može se odjaviti',
     (tester) async {
       await _openFromProfile(tester, 'Prijavi se');
-      await _enter(tester, 0, 'KORISNIK@TOYLAND.RS');
+      await _enter(tester, 0, 'KORISNIK@TOYLAND.COM');
       await _enter(tester, 1, '123456');
       await _tap(tester, find.widgetWithText(FilledButton, 'Prijavi se'));
 
       expect(find.byType(LoginScreen), findsNothing);
       expect(find.text('Marko Petrović'), findsOneWidget);
-      expect(find.text('korisnik@toyland.rs'), findsOneWidget);
+      expect(find.text('korisnik@toyland.com'), findsOneWidget);
       expect(find.byType(NavigationBar), findsOneWidget);
       expect(find.byType(AdminScreen), findsNothing);
 
@@ -58,7 +58,7 @@ void main() {
       await _openFromProfile(tester, 'Registruj se');
       await _enter(tester, 0, 'Ana');
       await _enter(tester, 1, 'Anić');
-      await _enter(tester, 2, 'KORISNIK@Toyland.rs');
+      await _enter(tester, 2, 'KORISNIK@Toyland.com');
       await _enter(tester, 3, '123456');
       await _enter(tester, 4, '123456');
       await _tap(tester, find.widgetWithText(FilledButton, 'Registruj se'));
@@ -102,7 +102,7 @@ void main() {
       await _tap(tester, find.text('Prijavi se'));
       expect(find.byType(LoginScreen), findsOneWidget);
 
-      await _enter(tester, 0, 'ADMIN@toyland.rs');
+      await _enter(tester, 0, 'ADMIN@toyland.com');
       await _enter(tester, 1, 'admin123');
       await _tap(tester, find.widgetWithText(FilledButton, 'Prijavi se'));
       expect(find.text('Administratorski panel'), findsOneWidget);

@@ -60,7 +60,6 @@ void main() {
       products.products.map((product) => product.category).toSet(),
       hasLength(6),
     );
-    expect(products.findByCategory('Plišane igračke'), hasLength(2));
     expect(products.findById('plush-bear')?.title, 'Plišani medvjedić');
     expect(products.findById('missing'), isNull);
   });

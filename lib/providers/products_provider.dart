@@ -22,11 +22,4 @@ class ProductsProvider extends ChangeNotifier {
     }
     return null;
   }
-
-  List<ProductModel> findByCategory(String category) {
-    final categoryName = category.trim().toLowerCase();
-    return _products
-        .where((product) => product.category.toLowerCase() == categoryName)
-        .toList();
-  }
 }

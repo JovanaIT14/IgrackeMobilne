@@ -6,8 +6,8 @@ import 'package:toyland/services/auth_service.dart';
 void main() {
   test('Nalozi ostaju u memoriji servisa i dobijaju jedinstvene ID-jeve', () {
     final service = AuthService();
-    final admin = service.login('admin@toyland.rs', 'admin123');
-    final customer = service.login('korisnik@toyland.rs', '123456');
+    final admin = service.login('admin@toyland.com', 'admin123');
+    final customer = service.login('korisnik@toyland.com', '123456');
     final newUser = service.register(
       firstName: ' Ana ',
       lastName: 'Anić',
@@ -35,9 +35,9 @@ void main() {
       provider.addListener(() => notifications++);
 
       expect(provider.currentUser, isNull);
-      expect(provider.login('admin@toyland.rs', 'neispravno'), isFalse);
+      expect(provider.login('admin@toyland.com', 'neispravno'), isFalse);
       expect(notifications, 0);
-      expect(provider.login('admin@toyland.rs', 'admin123'), isTrue);
+      expect(provider.login('admin@toyland.com', 'admin123'), isTrue);
       expect(provider.isLoggedIn, isTrue);
       expect(provider.isAdmin, isTrue);
 

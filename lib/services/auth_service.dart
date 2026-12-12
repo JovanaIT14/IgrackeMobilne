@@ -2,22 +2,22 @@ import '../models/user_model.dart';
 
 class AuthService {
   final _accounts = <String, _Account>{
-    'korisnik@toyland.rs': _Account(
+    'korisnik@toyland.com': _Account(
       UserModel(
         id: 'user-1',
         firstName: 'Marko',
         lastName: 'Petrović',
-        email: 'korisnik@toyland.rs',
+        email: 'korisnik@toyland.com',
         role: UserRole.customer,
       ),
       '123456',
     ),
-    'admin@toyland.rs': _Account(
+    'admin@toyland.com': _Account(
       UserModel(
         id: 'user-2',
         firstName: 'Admin',
         lastName: 'Toyland',
-        email: 'admin@toyland.rs',
+        email: 'admin@toyland.com',
         role: UserRole.admin,
       ),
       'admin123',

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/product_categories.dart';
+import '../providers/cart_provider.dart';
 import '../providers/products_provider.dart';
 import '../providers/user_provider.dart';
 import '../utils/price_formatter.dart';
@@ -22,7 +23,7 @@ class ProductDetailsScreen extends StatefulWidget {
 class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   int _quantity = 1;
 
-  Future<void> _showCartNotice() async {
+  Future<void> _addToCart(int quantity) async {
     if (!context.read<UserProvider>().isLoggedIn) {
       final openLogin = await showDialog<bool>(
         context: context,
@@ -47,11 +48,21 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       }
       return;
     }
-    final messenger = ScaffoldMessenger.of(context);
-    messenger.hideCurrentSnackBar();
-    messenger.showSnackBar(
-      const SnackBar(content: Text('Dodavanje u korpu biće dostupno kasnije.')),
+    final added = context.read<CartProvider>().addProduct(
+      widget.productId,
+      quantity,
     );
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            added
+                ? 'Proizvod je dodat u korpu.'
+                : 'Nema dovoljno proizvoda na stanju za tu količinu.',
+          ),
+        ),
+      );
   }
 
   @override
@@ -154,7 +165,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   ),
                   const SizedBox(height: 14),
                   FilledButton(
-                    onPressed: available ? _showCartNotice : null,
+                    onPressed: available ? () => _addToCart(quantity) : null,
                     child: const Text('Dodaj u korpu'),
                   ),
                 ],

@@ -84,6 +84,7 @@ class _SearchScreenState extends State<SearchScreen>
     final products = context.watch<ProductsProvider>().products;
     final text = Theme.of(context).textTheme;
     final activeFilters = _filters.activeCount;
+    final promotion = _promotion;
 
     return SingleChildScrollView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -127,7 +128,7 @@ class _SearchScreenState extends State<SearchScreen>
                 selectedCategory: _category,
                 onChanged: (value) => setState(() => _category = value),
               ),
-              if (_promotion case final promotion?)
+              if (promotion != null)
                 Align(
                   alignment: Alignment.centerLeft,
                   child: InputChip(

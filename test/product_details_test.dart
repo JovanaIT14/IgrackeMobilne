@@ -5,6 +5,7 @@ import 'package:toyland/constants/app_theme.dart';
 import 'package:toyland/data/demo_products.dart';
 import 'package:toyland/main.dart';
 import 'package:toyland/models/product_model.dart';
+import 'package:toyland/providers/cart_provider.dart';
 import 'package:toyland/providers/products_provider.dart';
 import 'package:toyland/providers/user_provider.dart';
 import 'package:toyland/screens/product_details_screen.dart';
@@ -42,7 +43,13 @@ Future<void> _openDetailsWithStock(WidgetTester tester, int stock) async {
         ChangeNotifierProvider(
           create: (_) =>
               UserProvider(AuthService())
-                ..login('korisnik@toyland.rs', '123456'),
+                ..login('korisnik@toyland.com', '123456'),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => CartProvider(
+            context.read<ProductsProvider>(),
+            context.read<UserProvider>(),
+          ),
         ),
       ],
       child: MaterialApp(
@@ -133,31 +140,45 @@ void main() {
     },
   );
 
-  testWidgets('Količina ostaje između 1 i zalihe, a korpa prikazuje najavu', (
-    tester,
-  ) async {
-    await _openDetailsWithStock(tester, 2);
+  testWidgets(
+    'Količina ostaje između 1 i zalihe i proizvod se dodaje u korpu',
+    (tester) async {
+      await _openDetailsWithStock(tester, 2);
 
-    final decrease = find.widgetWithIcon(IconButton, Icons.remove);
-    final increase = find.widgetWithIcon(IconButton, Icons.add);
-    final quantity = find.byType(QuantitySelector);
+      final decrease = find.widgetWithIcon(IconButton, Icons.remove);
+      final increase = find.widgetWithIcon(IconButton, Icons.add);
+      final quantity = find.byType(QuantitySelector);
 
-    expect(tester.widget<QuantitySelector>(quantity).quantity, 1);
-    expect(tester.widget<IconButton>(decrease).onPressed, isNull);
-    await _tap(tester, increase);
-    expect(tester.widget<QuantitySelector>(quantity).quantity, 2);
-    expect(tester.widget<IconButton>(increase).onPressed, isNull);
+      expect(tester.widget<QuantitySelector>(quantity).quantity, 1);
+      expect(tester.widget<IconButton>(decrease).onPressed, isNull);
+      await _tap(tester, increase);
+      expect(tester.widget<QuantitySelector>(quantity).quantity, 2);
+      expect(tester.widget<IconButton>(increase).onPressed, isNull);
 
-    await _tap(tester, decrease);
-    expect(tester.widget<QuantitySelector>(quantity).quantity, 1);
-    expect(tester.widget<IconButton>(decrease).onPressed, isNull);
+      await _tap(tester, decrease);
+      expect(tester.widget<QuantitySelector>(quantity).quantity, 1);
+      expect(tester.widget<IconButton>(decrease).onPressed, isNull);
 
-    await _tap(tester, find.text('Dodaj u korpu'));
-    expect(
-      find.text('Dodavanje u korpu biće dostupno kasnije.'),
-      findsOneWidget,
-    );
-  });
+      await _tap(tester, find.text('Dodaj u korpu'));
+      expect(find.text('Proizvod je dodat u korpu.'), findsOneWidget);
+      final details = find.byType(ProductDetailsScreen);
+      final cart = tester.element(details).read<CartProvider>();
+      expect(cart.itemCount, 1);
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pumpAndSettle();
+      await _tap(tester, find.text('Dodaj u korpu'));
+      expect(cart.itemCount, 2);
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pumpAndSettle();
+      await _tap(tester, find.text('Dodaj u korpu'));
+      expect(cart.itemCount, 2);
+      expect(
+        find.text('Nema dovoljno proizvoda na stanju za tu količinu.'),
+        findsOneWidget,
+      );
+      expect(details, findsOneWidget);
+    },
+  );
 
   testWidgets('Rasprodat proizvod ima onemogućene kontrole', (tester) async {
     await _openDetailsWithStock(tester, 0);
