@@ -11,6 +11,7 @@ class UserProvider extends ChangeNotifier {
 
   UserModel? get currentUser => _currentUser;
   bool get isLoggedIn => _currentUser != null;
+  int get customerCount => _authService.customerCount;
   bool get isAdmin => _currentUser?.role == UserRole.admin;
 
   bool login(String email, String password) {

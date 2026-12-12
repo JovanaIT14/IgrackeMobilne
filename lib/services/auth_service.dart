@@ -26,6 +26,14 @@ class AuthService {
 
   int _nextId = 3;
 
+  int get customerCount {
+    var count = 0;
+    for (final account in _accounts.values) {
+      if (account.user.role == UserRole.customer) count++;
+    }
+    return count;
+  }
+
   String _normalizeEmail(String email) => email.trim().toLowerCase();
 
   bool emailExists(String email) =>
