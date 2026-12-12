@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'constants/app_theme.dart';
 import 'providers/cart_provider.dart';
+import 'providers/orders_provider.dart';
 import 'providers/products_provider.dart';
 import 'providers/user_provider.dart';
 import 'screens/admin/admin_screen.dart';
@@ -30,6 +31,13 @@ class MyApp extends StatelessWidget {
           create: (context) => CartProvider(
             context.read<ProductsProvider>(),
             context.read<UserProvider>(),
+          ),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => OrdersProvider(
+            context.read<UserProvider>(),
+            context.read<CartProvider>(),
+            context.read<ProductsProvider>(),
           ),
         ),
       ],

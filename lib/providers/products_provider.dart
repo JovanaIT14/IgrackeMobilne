@@ -16,6 +16,28 @@ class ProductsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool reduceStock(Map<String, int> quantities) {
+    if (quantities.isEmpty) return false;
+    final updated = <String, ProductModel>{};
+    for (final entry in quantities.entries) {
+      final product = findById(entry.key);
+      if (product == null ||
+          entry.value < 1 ||
+          entry.value > product.stockQuantity) {
+        return false;
+      }
+      updated[entry.key] = product.copyWith(
+        stockQuantity: product.stockQuantity - entry.value,
+      );
+    }
+
+    _products = List.unmodifiable(
+      _products.map((product) => updated[product.id] ?? product),
+    );
+    notifyListeners();
+    return true;
+  }
+
   ProductModel? findById(String id) {
     for (final product in _products) {
       if (product.id == id) return product;

@@ -8,6 +8,7 @@ import '../providers/user_provider.dart';
 import '../utils/price_formatter.dart';
 import '../widgets/cart_item_widget.dart';
 import 'auth/login_screen.dart';
+import 'checkout_screen.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key, required this.onOpenCatalog});
@@ -107,10 +108,8 @@ class CartScreen extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               FilledButton(
-                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Naručivanje će biti dostupno kasnije.'),
-                  ),
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(builder: (_) => const CheckoutScreen()),
                 ),
                 child: const Text('Nastavi na naručivanje'),
               ),
