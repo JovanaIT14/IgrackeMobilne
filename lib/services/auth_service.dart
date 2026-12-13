@@ -34,6 +34,11 @@ class AuthService {
     return count;
   }
 
+  List<UserModel> get customers => [
+    for (final account in _accounts.values)
+      if (account.user.role == UserRole.customer) account.user,
+  ];
+
   String _normalizeEmail(String email) => email.trim().toLowerCase();
 
   bool emailExists(String email) =>

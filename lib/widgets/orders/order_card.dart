@@ -6,7 +6,14 @@ import '../../utils/price_formatter.dart';
 import 'order_status_badge.dart';
 
 class OrderCard extends StatelessWidget {
-  const OrderCard({super.key, required this.order, required this.onOpen});
+  const OrderCard({
+    super.key,
+    required this.order,
+    required this.onOpen,
+    this.customerName,
+  });
+
+  final String? customerName;
 
   final OrderModel order;
   final VoidCallback onOpen;
@@ -41,6 +48,7 @@ class OrderCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
+              if (customerName != null) Text(customerName!),
               Text(formatOrderDate(order.createdAt)),
               Text('Broj artikala: $itemCount'),
               Text(order.paymentMethod.label),
@@ -53,7 +61,9 @@ class OrderCard extends StatelessWidget {
                   Text(formatPrice(order.totalPrice), style: text.titleMedium),
                   TextButton(
                     onPressed: onOpen,
-                    child: const Text('Pogledaj detalje'),
+                    child: Text(
+                      customerName == null ? 'Pogledaj detalje' : 'Detalji',
+                    ),
                   ),
                 ],
               ),

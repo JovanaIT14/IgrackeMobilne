@@ -22,6 +22,29 @@ class OrdersProvider extends ChangeNotifier {
     return _orders.where((order) => order.userId == userId).toList();
   }
 
+  OrderModel? findAccessibleOrder(String orderId) {
+    final user = _user.currentUser;
+    if (user == null) return null;
+
+    for (final order in _orders) {
+      if (order.id == orderId && (_user.isAdmin || order.userId == user.id)) {
+        return order;
+      }
+    }
+    return null;
+  }
+
+  bool updateStatus(String orderId, OrderStatus status) {
+    if (!_user.isAdmin) return false;
+
+    final index = _orders.indexWhere((order) => order.id == orderId);
+    if (index < 0 || _orders[index].status == status) return false;
+
+    _orders[index] = _orders[index].copyWithStatus(status);
+    notifyListeners();
+    return true;
+  }
+
   String? placeOrder({
     required String firstName,
     required String lastName,

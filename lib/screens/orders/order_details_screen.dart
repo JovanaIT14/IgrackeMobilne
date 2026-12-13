@@ -9,25 +9,45 @@ import '../../utils/order_date_formatter.dart';
 import '../../utils/price_formatter.dart';
 import '../../widgets/orders/order_status_badge.dart';
 
-class OrderDetailsScreen extends StatelessWidget {
+class OrderDetailsScreen extends StatefulWidget {
   const OrderDetailsScreen({super.key, required this.orderId});
 
   final String orderId;
 
-  OrderModel? _findOrder(BuildContext context) {
-    final user = context.watch<UserProvider>().currentUser;
-    if (user == null || user.role != UserRole.customer) return null;
+  @override
+  State<OrderDetailsScreen> createState() => _OrderDetailsScreenState();
+}
 
-    final orders = context.watch<OrdersProvider>().ordersForUser(user.id);
-    for (final order in orders) {
-      if (order.id == orderId) return order;
+class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
+  OrderStatus? _selectedStatus;
+
+  void _saveStatus(OrderStatus status) {
+    if (!context.read<OrdersProvider>().updateStatus(widget.orderId, status)) {
+      return;
     }
-    return null;
+    setState(() => _selectedStatus = null);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Status narudžbine je uspješno izmijenjen.'),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final order = _findOrder(context);
+    final user = context.watch<UserProvider>();
+    final order = context.watch<OrdersProvider>().findAccessibleOrder(
+      widget.orderId,
+    );
+    UserModel? customer;
+    if (user.isAdmin && order != null) {
+      for (final account in user.customers) {
+        if (account.id == order.userId) {
+          customer = account;
+          break;
+        }
+      }
+    }
     final text = Theme.of(context).textTheme;
 
     return Scaffold(
@@ -55,6 +75,43 @@ class OrderDetailsScreen extends StatelessWidget {
                           ),
                           OrderStatusBadge(status: order.status),
                         ]),
+                        if (user.isAdmin) ...[
+                          _section(text, 'Kupac', [
+                            if (customer != null) ...[
+                              Text(customer.fullName),
+                              Text(customer.email),
+                            ] else
+                              const Text('Podaci o nalogu nisu dostupni.'),
+                          ]),
+                          _section(text, 'Promjena statusa', [
+                            DropdownButtonFormField<OrderStatus>(
+                              key: ValueKey(order.status),
+                              initialValue: _selectedStatus ?? order.status,
+                              isExpanded: true,
+                              decoration: const InputDecoration(
+                                labelText: 'Status narudžbine',
+                              ),
+                              items: [
+                                for (final status in OrderStatus.values)
+                                  DropdownMenuItem(
+                                    value: status,
+                                    child: Text(status.label),
+                                  ),
+                              ],
+                              onChanged: (status) =>
+                                  setState(() => _selectedStatus = status),
+                            ),
+                            const SizedBox(height: 8),
+                            FilledButton(
+                              onPressed:
+                                  _selectedStatus == null ||
+                                      _selectedStatus == order.status
+                                  ? null
+                                  : () => _saveStatus(_selectedStatus!),
+                              child: const Text('Sačuvaj status'),
+                            ),
+                          ]),
+                        ],
                         _section(text, 'Naručeni proizvodi', [
                           for (final item in order.items) ...[
                             Text(item.productName, style: text.titleMedium),

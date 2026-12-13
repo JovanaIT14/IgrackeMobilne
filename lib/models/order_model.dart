@@ -54,5 +54,24 @@ class OrderModel {
   final PaymentMethod paymentMethod;
   final bool isPaid;
 
+  OrderModel copyWithStatus(OrderStatus status) {
+    return OrderModel(
+      id: id,
+      userId: userId,
+      items: items,
+      createdAt: createdAt,
+      totalPrice: totalPrice,
+      firstName: firstName,
+      lastName: lastName,
+      phone: phone,
+      address: address,
+      city: city,
+      postalCode: postalCode,
+      status: status,
+      paymentMethod: paymentMethod,
+      isPaid: isPaid,
+    );
+  }
+
   String get displayNumber => id.startsWith('order-') ? id.substring(6) : id;
 }
