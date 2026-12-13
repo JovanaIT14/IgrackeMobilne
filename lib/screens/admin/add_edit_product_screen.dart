@@ -13,10 +13,9 @@ import '../../widgets/local_asset_visual.dart';
 import 'admin_section_scaffold.dart';
 
 class AddEditProductScreen extends StatefulWidget {
-  const AddEditProductScreen({super.key, this.product, this.pickPhoto});
+  const AddEditProductScreen({super.key, this.product});
 
   final ProductModel? product;
-  final Future<XFile?> Function()? pickPhoto;
 
   @override
   State<AddEditProductScreen> createState() => _AddEditProductScreenState();
@@ -62,10 +61,10 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
     super.dispose();
   }
 
-  void _changeUrl(String value) {
+  void _replacePhoto(String path, Uint8List? bytes) {
     setState(() {
-      _imagePath = value.trim();
-      _imageBytes = null;
+      _imagePath = path;
+      _imageBytes = bytes;
       _photoChanged = true;
       _photoRevision++;
       _photoLoaded = null;
@@ -76,15 +75,13 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
   Future<void> _pickImage() async {
     setState(() => _picking = true);
     try {
-      final file =
-          await (widget.pickPhoto?.call() ??
-              ImagePicker().pickImage(
-                source: ImageSource.gallery,
-                maxWidth: 1200,
-                maxHeight: 1200,
-                imageQuality: 85,
-                requestFullMetadata: false,
-              ));
+      final file = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1200,
+        maxHeight: 1200,
+        imageQuality: 85,
+        requestFullMetadata: false,
+      );
       if (file == null || !mounted) return;
       final bytes = await file.readAsBytes();
       if (!mounted || !context.read<UserProvider>().isAdmin) return;
@@ -93,14 +90,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
         return;
       }
       _url.clear();
-      setState(() {
-        _imageBytes = bytes;
-        _imagePath = '';
-        _photoChanged = true;
-        _photoRevision++;
-        _photoLoaded = null;
-        _photoError = null;
-      });
+      _replacePhoto('', bytes);
     } catch (_) {
       if (mounted) {
         setState(() => _photoError = 'Fotografija se ne može učitati.');
@@ -121,8 +111,19 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
   }
 
   bool get _hasPhoto => _imageBytes != null || _imagePath.isNotEmpty;
-  double? get _priceValue =>
-      double.tryParse(_price.text.trim().replaceAll(',', '.'));
+  double? _parsePrice(String input) {
+    final value = input.trim().replaceAll(',', '.');
+    final match = RegExp(r'^0*(\d+)(?:\.(\d{1,2}))?$').firstMatch(value);
+    if (match == null) return null;
+
+    final price = double.tryParse(value);
+    if (price == null || !price.isFinite || price <= 0) return null;
+
+    final decimals = (match[2] ?? '').padRight(2, '0');
+    final expected = '${match[1]}.$decimals';
+    return price.toStringAsFixed(2) == expected ? price : null;
+  }
+
   int? get _stockValue => int.tryParse(_stock.text.trim());
 
   void _save() {
@@ -149,7 +150,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
       title: _title.text.trim(),
       description: _description.text.trim(),
       category: _category!.label,
-      price: _priceValue!,
+      price: _parsePrice(_price.text)!,
       stockQuantity: _stockValue!,
       ageGroup: _age.text.trim(),
       imagePath: _imagePath,
@@ -236,10 +237,9 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                       keyboard: const TextInputType.numberWithOptions(
                         decimal: true,
                       ),
-                      validator: (_) {
-                        final price = _priceValue;
-                        if (price == null || !price.isFinite || price <= 0) {
-                          return 'Unesite cijenu veću od nule.';
+                      validator: (value) {
+                        if (_parsePrice(value ?? '') == null) {
+                          return 'Unesite pozitivnu cijenu sa najviše dvije decimale.';
                         }
                         return null;
                       },
@@ -308,7 +308,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                       decoration: const InputDecoration(
                         labelText: 'URL adresa fotografije',
                       ),
-                      onChanged: _changeUrl,
+                      onChanged: (value) => _replacePhoto(value.trim(), null),
                       validator: (value) {
                         final url = value?.trim() ?? '';
                         if (url.isNotEmpty &&

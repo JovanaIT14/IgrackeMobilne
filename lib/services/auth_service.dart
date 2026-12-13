@@ -26,13 +26,7 @@ class AuthService {
 
   int _nextId = 3;
 
-  int get customerCount {
-    var count = 0;
-    for (final account in _accounts.values) {
-      if (account.user.role == UserRole.customer) count++;
-    }
-    return count;
-  }
+  int get customerCount => customers.length;
 
   List<UserModel> get customers => [
     for (final account in _accounts.values)

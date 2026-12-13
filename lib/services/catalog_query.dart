@@ -41,24 +41,28 @@ List<ProductModel> queryCatalog(
     return terms.every(searchableText.contains);
   }).toList();
 
-  final int Function(ProductModel, ProductModel)? compare =
-      switch (filters.sort) {
-        CatalogSort.defaultOrder => null,
-        CatalogSort.priceAscending => (a, b) => a.price.compareTo(b.price),
-        CatalogSort.priceDescending => (a, b) => b.price.compareTo(a.price),
-        CatalogSort.nameAscending => (a, b) => _nameKey(
-          a.title,
-        ).compareTo(_nameKey(b.title)),
-        CatalogSort.nameDescending => (a, b) => _nameKey(
-          b.title,
-        ).compareTo(_nameKey(a.title)),
-      };
-  if (compare != null) {
-    result.sort((a, b) {
-      final order = compare(a, b);
-      return order == 0 ? a.id.compareTo(b.id) : order;
-    });
-  }
+  if (filters.sort == CatalogSort.defaultOrder) return result;
+
+  result.sort((a, b) {
+    int order;
+    switch (filters.sort) {
+      case CatalogSort.defaultOrder:
+        return 0;
+      case CatalogSort.priceAscending:
+        order = a.price.compareTo(b.price);
+        break;
+      case CatalogSort.priceDescending:
+        order = b.price.compareTo(a.price);
+        break;
+      case CatalogSort.nameAscending:
+        order = _nameKey(a.title).compareTo(_nameKey(b.title));
+        break;
+      case CatalogSort.nameDescending:
+        order = _nameKey(b.title).compareTo(_nameKey(a.title));
+        break;
+    }
+    return order == 0 ? a.id.compareTo(b.id) : order;
+  });
   return result;
 }
 

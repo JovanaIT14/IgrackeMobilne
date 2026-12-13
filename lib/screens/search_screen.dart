@@ -57,12 +57,14 @@ class _SearchScreenState extends State<SearchScreen>
         maxPrice = (product.price / 100).ceil() * 100.0;
       }
     }
-    final ageGroups =
-        products.map((product) => product.ageGroup).toSet().toList()..sort(
-          (a, b) =>
-              int.parse(a.split('+').first)
-                  .compareTo(int.parse(b.split('+').first)),
-        );
+    final agesByGroup = <String, int>{};
+    for (final product in products) {
+      final group = product.ageGroup;
+      final age = int.tryParse(group.split('+').first);
+      if (age != null) agesByGroup[group] = age;
+    }
+    final ageGroups = agesByGroup.keys.toList();
+    ageGroups.sort((a, b) => agesByGroup[a]!.compareTo(agesByGroup[b]!));
     final filters = await showModalBottomSheet<CatalogFilters>(
       context: context,
       isScrollControlled: true,

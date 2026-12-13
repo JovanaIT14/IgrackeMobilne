@@ -33,7 +33,6 @@ class ProductModel {
     String? description,
     double? price,
     String? category,
-    String? imagePath,
     int? stockQuantity,
     String? ageGroup,
     bool? isRecommended,
@@ -45,12 +44,12 @@ class ProductModel {
       description: description ?? this.description,
       price: price ?? this.price,
       category: category ?? this.category,
-      imagePath: imagePath ?? this.imagePath,
+      imagePath: imagePath,
       stockQuantity: stockQuantity ?? this.stockQuantity,
       ageGroup: ageGroup ?? this.ageGroup,
       isRecommended: isRecommended ?? this.isRecommended,
       isFeatured: isFeatured ?? this.isFeatured,
-      imageBytes: imagePath == null ? imageBytes : null,
+      imageBytes: imageBytes,
     );
   }
 }

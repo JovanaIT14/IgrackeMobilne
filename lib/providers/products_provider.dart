@@ -5,10 +5,10 @@ import '../services/products_service.dart';
 import 'user_provider.dart';
 
 class ProductsProvider extends ChangeNotifier {
-  ProductsProvider(this._service, {this.user});
+  ProductsProvider(this._service, {required this.user});
 
   final ProductsService _service;
-  final UserProvider? user;
+  final UserProvider user;
   final _usedIds = <String>{};
   List<ProductModel> _products = const [];
   var _nextId = 1;
@@ -22,7 +22,7 @@ class ProductsProvider extends ChangeNotifier {
   }
 
   bool addProduct(ProductModel product) {
-    if (user?.isAdmin != true) return false;
+    if (!user.isAdmin) return false;
     String id;
     do {
       id = 'product-${_nextId++}';
@@ -34,7 +34,7 @@ class ProductsProvider extends ChangeNotifier {
   }
 
   bool updateProduct(ProductModel product) {
-    if (user?.isAdmin != true) return false;
+    if (!user.isAdmin) return false;
     final index = _products.indexWhere((item) => item.id == product.id);
     if (index < 0) return false;
     final updated = _products.toList();
@@ -44,7 +44,7 @@ class ProductsProvider extends ChangeNotifier {
   }
 
   bool deleteProduct(String productId) {
-    if (user?.isAdmin != true || findById(productId) == null) return false;
+    if (!user.isAdmin || findById(productId) == null) return false;
     _save(_products.where((product) => product.id != productId).toList());
     return true;
   }
