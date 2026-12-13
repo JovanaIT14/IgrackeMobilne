@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 class ProductModel {
   const ProductModel({
     required this.id,
@@ -9,6 +11,8 @@ class ProductModel {
     required this.stockQuantity,
     required this.ageGroup,
     this.isRecommended = false,
+    this.isFeatured = false,
+    this.imageBytes,
   });
 
   final String id;
@@ -20,6 +24,8 @@ class ProductModel {
   final int stockQuantity;
   final String ageGroup;
   final bool isRecommended;
+  final bool isFeatured;
+  final Uint8List? imageBytes;
 
   ProductModel copyWith({
     String? id,
@@ -31,6 +37,7 @@ class ProductModel {
     int? stockQuantity,
     String? ageGroup,
     bool? isRecommended,
+    bool? isFeatured,
   }) {
     return ProductModel(
       id: id ?? this.id,
@@ -42,6 +49,8 @@ class ProductModel {
       stockQuantity: stockQuantity ?? this.stockQuantity,
       ageGroup: ageGroup ?? this.ageGroup,
       isRecommended: isRecommended ?? this.isRecommended,
+      isFeatured: isFeatured ?? this.isFeatured,
+      imageBytes: imagePath == null ? imageBytes : null,
     );
   }
 }

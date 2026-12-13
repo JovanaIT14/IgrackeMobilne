@@ -49,6 +49,7 @@ class CartItemWidget extends StatelessWidget {
                     label: 'Prikaži detalje: ${product.title}',
                     child: LocalAssetVisual(
                       path: product.imagePath,
+                      bytes: product.imageBytes,
                       fit: BoxFit.contain,
                       fallback: Icon(category?.icon ?? Icons.toys_outlined),
                     ),
@@ -81,11 +82,22 @@ class CartItemWidget extends StatelessWidget {
                     ],
                   ),
                   Text('${formatPrice(product.price)} po komadu'),
+                  if (product.stockQuantity == 0)
+                    const Text('Rasprodato. Uklonite proizvod iz korpe.')
+                  else if (item.quantity > product.stockQuantity)
+                    Text(
+                      'Dostupno: ${product.stockQuantity}. Smanjite količinu.',
+                    ),
                   QuantitySelector(
                     quantity: item.quantity,
                     maxQuantity: product.stockQuantity,
-                    onChanged: (quantity) =>
-                        cart.updateQuantity(product.id, quantity),
+                    onChanged: (quantity) {
+                      final stock = product.stockQuantity;
+                      cart.updateQuantity(
+                        product.id,
+                        quantity > stock ? stock : quantity,
+                      );
+                    },
                   ),
                   Text(
                     'Ukupno: ${formatPrice(product.price * item.quantity)}',

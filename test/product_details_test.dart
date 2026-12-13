@@ -16,12 +16,17 @@ import 'package:toyland/widgets/product_card.dart';
 import 'package:toyland/widgets/quantity_selector.dart';
 
 class _TestProductsService implements ProductsService {
-  const _TestProductsService(this.product);
+  _TestProductsService(this.product);
 
-  final ProductModel product;
+  ProductModel product;
 
   @override
   Future<List<ProductModel>> fetchProducts() async => [product];
+
+  @override
+  void saveProducts(List<ProductModel> products) {
+    product = products.single;
+  }
 }
 
 Future<void> _tap(WidgetTester tester, Finder target) async {

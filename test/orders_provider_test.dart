@@ -14,6 +14,11 @@ class _TestProductsService implements ProductsService {
 
   @override
   Future<List<ProductModel>> fetchProducts() async => products;
+
+  @override
+  void saveProducts(List<ProductModel> value) {
+    products = value;
+  }
 }
 
 void main() {
@@ -103,30 +108,20 @@ void main() {
     expect(orders.orders, isEmpty);
   });
 
-  test(
-    'Nedostupan proizvod, gost i administrator ne mogu kreirati narudžbinu',
-    () async {
-      cart.addProduct(first.id, 1);
-      cart.addProduct(second.id, 1);
-      service.products = [first];
-      await products.loadProducts();
-      expect(placeOrder(), 'Jedan od proizvoda više nije dostupan.');
-      expect(cart.items, hasLength(2));
-      expect(products.findById(first.id)?.stockQuantity, first.stockQuantity);
+  test('Obrisani proizvod nestaje iz korpe, a gost i administrator ne mogu naručiti', () async {
+    cart.addProduct(first.id, 1);
+    cart.addProduct(second.id, 1);
+    service.products = [first];
+    await products.loadProducts();
+    expect(cart.items.single.productId, first.id);
+    expect(products.findById(first.id)?.stockQuantity, first.stockQuantity);
 
-      user.logout();
-      expect(
-        placeOrder(),
-        'Prijavite se kao kupac da biste naručili proizvode.',
-      );
-      user.login('admin@toyland.com', 'admin123');
-      expect(
-        placeOrder(),
-        'Prijavite se kao kupac da biste naručili proizvode.',
-      );
-      expect(orders.orders, isEmpty);
-    },
-  );
+    user.logout();
+    expect(placeOrder(), 'Prijavite se kao kupac da biste naručili proizvode.');
+    user.login('admin@toyland.com', 'admin123');
+    expect(placeOrder(), 'Prijavite se kao kupac da biste naručili proizvode.');
+    expect(orders.orders, isEmpty);
+  });
 
   test('Narudžbine preživljavaju odjavu i razdvajaju se po ID-u kupca', () {
     final originalId = user.currentUser!.id;

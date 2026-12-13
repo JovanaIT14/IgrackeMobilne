@@ -11,7 +11,7 @@ void main() {
   late CartProvider cart;
 
   setUp(() async {
-    final products = ProductsProvider(const DemoProductsService());
+    final products = ProductsProvider(DemoProductsService());
     await products.loadProducts();
     user = UserProvider(AuthService());
     cart = CartProvider(products, user);

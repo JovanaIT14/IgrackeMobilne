@@ -8,6 +8,7 @@ class CartProvider extends ChangeNotifier {
   CartProvider(this._products, this._user) {
     _customerId = _activeCustomerId;
     _user.addListener(_checkCustomer);
+    _products.addListener(_removeDeletedProducts);
   }
 
   final ProductsProvider _products;
@@ -77,8 +78,15 @@ class CartProvider extends ChangeNotifier {
     clear();
   }
 
+  void _removeDeletedProducts() {
+    final previousLength = _items.length;
+    _items.removeWhere((id, _) => _products.findById(id) == null);
+    if (_items.length != previousLength) notifyListeners();
+  }
+
   @override
   void dispose() {
+    _products.removeListener(_removeDeletedProducts);
     _user.removeListener(_checkCustomer);
     super.dispose();
   }

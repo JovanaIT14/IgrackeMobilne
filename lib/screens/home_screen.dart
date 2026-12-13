@@ -24,7 +24,9 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final products = context.watch<ProductsProvider>().products.take(4);
+    final products = context.watch<ProductsProvider>().products.where(
+      (product) => product.isFeatured,
+    );
 
     return LayoutBuilder(
       builder: (context, viewport) {

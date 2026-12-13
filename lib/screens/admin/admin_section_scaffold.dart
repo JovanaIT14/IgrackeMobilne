@@ -4,9 +4,10 @@ import 'package:provider/provider.dart';
 import '../../providers/user_provider.dart';
 
 class AdminSectionScaffold extends StatelessWidget {
-  const AdminSectionScaffold({super.key, required this.title});
+  const AdminSectionScaffold({super.key, required this.title, this.body});
 
   final String title;
+  final Widget? body;
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +20,9 @@ class AdminSectionScaffold extends StatelessWidget {
       );
     }
 
-    return Scaffold(appBar: AppBar(title: Text(title)));
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: body,
+    );
   }
 }

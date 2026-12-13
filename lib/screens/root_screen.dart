@@ -8,7 +8,9 @@ import 'profile_screen.dart';
 import 'search_screen.dart';
 
 class RootScreen extends StatefulWidget {
-  const RootScreen({super.key});
+  const RootScreen({super.key, this.adminPreview = false});
+
+  final bool adminPreview;
 
   @override
   State<RootScreen> createState() => _RootScreenState();
@@ -47,6 +49,10 @@ class _RootScreenState extends State<RootScreen> {
   }
 
   void _selectDestination(int index) {
+    if (widget.adminPreview && index == 2) {
+      Navigator.of(context).pop();
+      return;
+    }
     if (_selectedIndex == index) return;
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _selectedIndex = index);
@@ -72,35 +78,45 @@ class _RootScreenState extends State<RootScreen> {
               initialCategory: _initialCategory,
               initialPromotion: _initialPromotion,
             ),
-            CartScreen(onOpenCatalog: _openCatalog),
-            ProfileScreen(onOpenCatalog: _openCatalog),
+            if (!widget.adminPreview) ...[
+              CartScreen(onOpenCatalog: _openCatalog),
+              ProfileScreen(onOpenCatalog: _openCatalog),
+            ],
           ],
         ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: _selectDestination,
-        destinations: const [
-          NavigationDestination(
+        destinations: [
+          const NavigationDestination(
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
             label: 'Početna',
           ),
-          NavigationDestination(
+          const NavigationDestination(
             icon: Icon(Icons.grid_view_outlined),
             selectedIcon: Icon(Icons.grid_view_rounded),
             label: 'Katalog',
           ),
-          NavigationDestination(
-            icon: Icon(Icons.shopping_cart_outlined),
-            selectedIcon: Icon(Icons.shopping_cart),
-            label: 'Korpa',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'Profil',
-          ),
+          if (widget.adminPreview)
+            const NavigationDestination(
+              icon: Icon(Icons.admin_panel_settings_outlined),
+              selectedIcon: Icon(Icons.admin_panel_settings),
+              label: 'Admin panel',
+            )
+          else ...const [
+            NavigationDestination(
+              icon: Icon(Icons.shopping_cart_outlined),
+              selectedIcon: Icon(Icons.shopping_cart),
+              label: 'Korpa',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.person_outline),
+              selectedIcon: Icon(Icons.person),
+              label: 'Profil',
+            ),
+          ],
         ],
       ),
     );

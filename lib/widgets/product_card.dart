@@ -40,6 +40,7 @@ class ProductCard extends StatelessWidget {
                 color: AppColors.cream,
                 child: LocalAssetVisual(
                   path: product.imagePath,
+                  bytes: product.imageBytes,
                   fit: BoxFit.cover,
                   alignment: switch (product.id) {
                     'plush-bear' || 'counting-abacus' => Alignment.bottomCenter,

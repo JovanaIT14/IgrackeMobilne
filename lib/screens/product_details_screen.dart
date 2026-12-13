@@ -24,7 +24,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   int _quantity = 1;
 
   Future<void> _addToCart(int quantity) async {
-    if (!context.read<UserProvider>().isLoggedIn) {
+    final user = context.read<UserProvider>();
+    if (user.isAdmin) return;
+    if (!user.isLoggedIn) {
       final openLogin = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
@@ -71,6 +73,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       widget.productId,
     );
     final text = Theme.of(context).textTheme;
+    final isAdmin = context.watch<UserProvider>().isAdmin;
 
     if (product == null) {
       return Scaffold(
@@ -102,6 +105,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       aspectRatio: 1.25,
                       child: LocalAssetVisual(
                         path: product.imagePath,
+                        bytes: product.imageBytes,
                         fit: BoxFit.contain,
                         fallback: Center(
                           child: Icon(
@@ -148,26 +152,28 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   Text('Opis proizvoda', style: text.titleMedium),
                   const SizedBox(height: 4),
                   Text(product.description, style: text.bodyLarge),
-                  const SizedBox(height: 20),
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 4,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text('Količina', style: text.titleMedium),
-                      QuantitySelector(
-                        quantity: quantity,
-                        maxQuantity: product.stockQuantity,
-                        onChanged: (quantity) =>
-                            setState(() => _quantity = quantity),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  FilledButton(
-                    onPressed: available ? () => _addToCart(quantity) : null,
-                    child: const Text('Dodaj u korpu'),
-                  ),
+                  if (!isAdmin) ...[
+                    const SizedBox(height: 20),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text('Količina', style: text.titleMedium),
+                        QuantitySelector(
+                          quantity: quantity,
+                          maxQuantity: product.stockQuantity,
+                          onChanged: (quantity) =>
+                              setState(() => _quantity = quantity),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    FilledButton(
+                      onPressed: available ? () => _addToCart(quantity) : null,
+                      child: const Text('Dodaj u korpu'),
+                    ),
+                  ],
                 ],
               ),
             ),

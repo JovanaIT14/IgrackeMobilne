@@ -11,6 +11,8 @@ import 'package:toyland/screens/admin/admin_orders_screen.dart';
 import 'package:toyland/screens/admin/admin_products_screen.dart';
 import 'package:toyland/screens/admin/admin_screen.dart';
 import 'package:toyland/screens/admin/admin_users_screen.dart';
+import 'package:toyland/widgets/product_card.dart';
+import 'package:toyland/widgets/quantity_selector.dart';
 
 Future<void> _tap(WidgetTester tester, Finder target) async {
   await tester.ensureVisible(target);
@@ -29,6 +31,61 @@ void _expectStat(String label, int value) {
 }
 
 void main() {
+  testWidgets('Administrator pregleda prodavnicu i vraća se na isti panel', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(320, 700));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+    final context = tester.element(find.byType(NavigationBar));
+    final user = context.read<UserProvider>();
+    final products = context.read<ProductsProvider>();
+    final navigator = Navigator.of(context);
+    expect(user.login('admin@toyland.com', 'admin123'), isTrue);
+    final adminId = user.currentUser!.id;
+    final first = products.products.first;
+    expect(
+      products.updateProduct(first.copyWith(title: 'Primjer igračke')),
+      isTrue,
+    );
+    await tester.pumpAndSettle();
+
+    final preview = find.ancestor(
+      of: find.text('Pregled prodavnice'),
+      matching: find.byWidgetPredicate((widget) => widget is FilledButton),
+    );
+    await _tap(tester, preview);
+    final navigation = find.byType(NavigationBar);
+    expect(tester.widget<NavigationBar>(navigation).destinations, hasLength(3));
+    expect(find.text('Korpa'), findsNothing);
+    expect(find.text('Profil'), findsNothing);
+    expect(tester.widget<NavigationBar>(navigation).selectedIndex, 0);
+    expect(find.widgetWithText(ProductCard, 'Primjer igračke'), findsOneWidget);
+
+    await _tap(tester, find.widgetWithText(NavigationDestination, 'Katalog'));
+    await tester.enterText(find.byType(TextField), 'primjer igračke');
+    await tester.pumpAndSettle();
+    await _tap(tester, find.widgetWithText(ProductCard, 'Primjer igračke'));
+    expect(find.text('Detalji proizvoda'), findsOneWidget);
+    expect(find.text('Dodaj u korpu'), findsNothing);
+    expect(find.byType(QuantitySelector), findsNothing);
+    await _tap(tester, find.byType(BackButton));
+    expect(find.widgetWithText(ProductCard, 'Primjer igračke'), findsOneWidget);
+
+    final adminTab = find.widgetWithText(NavigationDestination, 'Admin panel');
+    await _tap(tester, adminTab);
+    expect(find.byType(AdminScreen), findsOneWidget);
+    expect(navigator.canPop(), isFalse);
+    await _tap(tester, preview);
+    expect(tester.widget<NavigationBar>(navigation).selectedIndex, 0);
+    await _tap(tester, adminTab);
+    expect(navigator.canPop(), isFalse);
+    expect(user.isAdmin, isTrue);
+    expect(user.currentUser!.id, adminId);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Administrator vidi trenutnu statistiku i odjava čuva podatke', (
     tester,
   ) async {

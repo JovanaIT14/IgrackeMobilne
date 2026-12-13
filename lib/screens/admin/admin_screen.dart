@@ -6,6 +6,7 @@ import '../../providers/orders_provider.dart';
 import '../../providers/products_provider.dart';
 import '../../providers/user_provider.dart';
 import '../../widgets/toyland_brand.dart';
+import '../root_screen.dart';
 import 'admin_orders_screen.dart';
 import 'admin_products_screen.dart';
 import 'admin_section_scaffold.dart';
@@ -75,7 +76,7 @@ class AdminScreen extends StatelessWidget {
                     style: text.bodyLarge,
                   ),
                   const SizedBox(height: 24),
-                  Text('Pregled prodavnice', style: text.titleLarge),
+                  Text('Statistika prodavnice', style: text.titleLarge),
                   const SizedBox(height: 12),
                   LayoutBuilder(
                     builder: (context, constraints) {
@@ -118,6 +119,19 @@ class AdminScreen extends StatelessWidget {
                     screen: AdminUsersScreen(),
                   ),
                   const SizedBox(height: 20),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: FilledButton.icon(
+                      onPressed: () => Navigator.of(context).push<void>(
+                        MaterialPageRoute(
+                          builder: (_) => const RootScreen(adminPreview: true),
+                        ),
+                      ),
+                      icon: const Icon(Icons.storefront_outlined),
+                      label: const Text('Pregled prodavnice'),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: OutlinedButton.icon(
