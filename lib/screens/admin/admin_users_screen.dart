@@ -80,7 +80,10 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                             color: AppColors.purple,
                           ),
                         ),
-                        title: Text(customer.fullName),
+                        title: Text(
+                          customer.fullName,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
                         subtitle: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

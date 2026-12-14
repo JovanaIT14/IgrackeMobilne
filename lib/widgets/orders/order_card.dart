@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../constants/app_colors.dart';
 import '../../models/order_model.dart';
 import '../../utils/order_date_formatter.dart';
 import '../../utils/price_formatter.dart';
@@ -53,12 +54,15 @@ class OrderCard extends StatelessWidget {
               Text('Broj artikala: $itemCount'),
               Text(order.paymentMethod.label),
               const SizedBox(height: 4),
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
+              OverflowBar(
+                alignment: MainAxisAlignment.spaceBetween,
+                overflowAlignment: OverflowBarAlignment.end,
                 spacing: 12,
                 children: [
-                  Text(formatPrice(order.totalPrice), style: text.titleMedium),
+                  Text(
+                    formatPrice(order.totalPrice),
+                    style: text.titleMedium?.copyWith(color: AppColors.purple),
+                  ),
                   TextButton(
                     onPressed: onOpen,
                     child: Text(

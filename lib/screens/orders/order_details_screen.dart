@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../constants/app_colors.dart';
 import '../../models/order_model.dart';
 import '../../models/user_model.dart';
 import '../../providers/orders_provider.dart';
@@ -124,18 +125,50 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           ],
                           Text(
                             'Ukupno: ${formatPrice(order.totalPrice)}',
-                            style: text.titleMedium,
+                            style: text.titleMedium?.copyWith(
+                              color: AppColors.purple,
+                            ),
                           ),
                         ]),
                         _section(text, 'Podaci za isporuku', [
-                          Text('${order.firstName} ${order.lastName}'),
-                          Text(order.phone),
-                          Text(order.address),
-                          Text('${order.postalCode} ${order.city}'),
+                          _shippingField(
+                            text,
+                            Icons.person_outline,
+                            'Ime i prezime',
+                            '${order.firstName} ${order.lastName}',
+                          ),
+                          const SizedBox(height: 6),
+                          _shippingField(
+                            text,
+                            Icons.phone_outlined,
+                            'Broj telefona',
+                            order.phone,
+                          ),
+                          const SizedBox(height: 6),
+                          _shippingField(
+                            text,
+                            Icons.location_on_outlined,
+                            'Adresa za isporuku',
+                            order.address,
+                            secondLine: '${order.postalCode} ${order.city}',
+                          ),
                         ]),
                         _section(text, 'Plaćanje', [
-                          Text(order.paymentMethod.label),
-                          Text(order.isPaid ? 'Plaćeno' : 'Nije plaćeno'),
+                          Row(
+                            children: [
+                              Icon(
+                                order.paymentMethod == PaymentMethod.card
+                                    ? Icons.credit_card_outlined
+                                    : Icons.payments_outlined,
+                                color: AppColors.purple,
+                                size: 20,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(child: Text(order.paymentMethod.label)),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                          _paymentBadge(text, order.isPaid),
                         ]),
                       ],
                     ),
@@ -143,6 +176,56 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ),
               ),
             ),
+    );
+  }
+
+  Widget _shippingField(
+    TextTheme text,
+    IconData icon,
+    String label,
+    String value, {
+    String? secondLine,
+  }) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, color: AppColors.purple, size: 20),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: text.labelMedium),
+              Text(value),
+              if (secondLine != null) Text(secondLine),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _paymentBadge(TextTheme text, bool isPaid) {
+    final color = isPaid ? AppColors.successText : AppColors.warningText;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: isPaid ? AppColors.lightMint : AppColors.lightYellow,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        child: Wrap(
+          spacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            if (isPaid) Icon(Icons.check, color: color, size: 14),
+            Text(
+              isPaid ? 'Plaćeno' : 'Nije plaćeno',
+              style: text.labelLarge?.copyWith(color: color),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

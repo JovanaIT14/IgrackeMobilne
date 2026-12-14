@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../constants/app_colors.dart';
 import '../models/order_model.dart';
 import '../models/user_model.dart';
 import '../providers/cart_provider.dart';
@@ -124,7 +125,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       builder: (context) => PopScope(
         canPop: false,
         child: AlertDialog(
-          title: const Text('Narudžbina je uspješno kreirana.'),
+          icon: const Icon(
+            Icons.check_circle_outline,
+            color: AppColors.successText,
+            size: 40,
+          ),
+          title: const Text(
+            'Narudžbina je uspješno kreirana.',
+            textAlign: TextAlign.center,
+          ),
+          actionsAlignment: MainAxisAlignment.center,
           actions: [
             FilledButton(
               onPressed: () => Navigator.of(context).pop(),

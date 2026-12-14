@@ -113,18 +113,14 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
   bool get _hasPhoto => _imageBytes != null || _imagePath.isNotEmpty;
   double? _parsePrice(String input) {
     final value = input.trim().replaceAll(',', '.');
-    final match = RegExp(r'^0*(\d+)(?:\.(\d{1,2}))?$').firstMatch(value);
-    if (match == null) return null;
+    if (!RegExp(r'^\d+(\.\d{1,2})?$').hasMatch(value)) return null;
 
     final price = double.tryParse(value);
-    if (price == null || !price.isFinite || price <= 0) return null;
-
-    final decimals = (match[2] ?? '').padRight(2, '0');
-    final expected = '${match[1]}.$decimals';
-    return price.toStringAsFixed(2) == expected ? price : null;
+    if (price == null || price <= 0 || price > 1000000) return null;
+    return price;
   }
 
-  int? get _stockValue => int.tryParse(_stock.text.trim());
+  int? get _stockValue => int.tryParse(_stock.text.trim(), radix: 10);
 
   void _save() {
     if (!context.read<UserProvider>().isAdmin) return;
@@ -239,7 +235,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                       ),
                       validator: (value) {
                         if (_parsePrice(value ?? '') == null) {
-                          return 'Unesite pozitivnu cijenu sa najviše dvije decimale.';
+                          return 'Unesite cijenu veću od 0 i do 1.000.000 RSD, sa najviše dvije decimale.';
                         }
                         return null;
                       },
@@ -250,8 +246,8 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                       keyboard: TextInputType.number,
                       validator: (_) {
                         final stock = _stockValue;
-                        if (stock == null || stock < 0) {
-                          return 'Unesite cijeli broj od nule naviše.';
+                        if (stock == null || stock < 0 || stock > 10000) {
+                          return 'Unesite cijeli broj od 0 do 10.000.';
                         }
                         return null;
                       },
@@ -261,18 +257,22 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                       _age,
                       validator: (value) {
                         final age = value?.trim() ?? '';
-                        if (!RegExp(r'^(0|[1-9]\d*)\+$').hasMatch(age) ||
-                            int.tryParse(age.substring(0, age.length - 1)) ==
-                                null) {
-                          return 'Unesite uzrast u formatu 3+.';
+                        if (!RegExp(r'^(0|[1-9]\d?)\+$').hasMatch(age)) {
+                          return 'Unesite uzrast od 0 do 99 sa znakom +, npr. 3+.';
                         }
                         return null;
                       },
                     ),
+                    Text(
+                      'Fotografija proizvoda',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                     SizedBox(
                       height: 160,
-                      child: ColoredBox(
-                        color: AppColors.lightLavender,
+                      child: Material(
+                        color: AppColors.productImageBackground,
+                        borderRadius: BorderRadius.circular(12),
+                        clipBehavior: Clip.antiAlias,
                         child: LocalAssetVisual(
                           key: ValueKey(revision),
                           path:

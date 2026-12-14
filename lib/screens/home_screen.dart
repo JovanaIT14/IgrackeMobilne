@@ -4,11 +4,11 @@ import 'package:provider/provider.dart';
 import '../constants/product_categories.dart';
 import '../providers/products_provider.dart';
 import '../widgets/home/category_card.dart';
-import '../widgets/home/home_header.dart';
 import '../widgets/home/promotional_banner.dart';
 import '../widgets/home/promotional_carousel.dart';
 import '../widgets/product_card.dart';
 import '../widgets/section_header.dart';
+import '../widgets/toyland_brand.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
@@ -40,8 +40,8 @@ class HomeScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const HomeHeader(),
-                  const SizedBox(height: 20),
+                  const ToylandBrand(),
+                  const SizedBox(height: 16),
                   PromotionalCarousel(onPromotion: onPromotion),
                   const SectionHeader(title: 'Kategorije'),
                   const SizedBox(height: 12),

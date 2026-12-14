@@ -6,6 +6,7 @@ import '../models/product_model.dart';
 import '../screens/product_details_screen.dart';
 import '../utils/price_formatter.dart';
 import 'local_asset_visual.dart';
+import 'product_tag.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({super.key, required this.product});
@@ -41,12 +42,7 @@ class ProductCard extends StatelessWidget {
                 child: LocalAssetVisual(
                   path: product.imagePath,
                   bytes: product.imageBytes,
-                  fit: BoxFit.cover,
-                  alignment: switch (product.id) {
-                    'plush-bear' || 'counting-abacus' => Alignment.bottomCenter,
-                    'plush-rabbit' => const Alignment(0, -0.2),
-                    _ => Alignment.center,
-                  },
+                  fit: BoxFit.contain,
                   fallback: Center(
                     child: Icon(
                       category?.icon ?? Icons.toys_outlined,
@@ -75,7 +71,6 @@ class ProductCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  const SizedBox(height: 3),
                   Text(
                     formatPrice(product.price),
                     style: text.labelLarge?.copyWith(color: AppColors.purple),
@@ -114,7 +109,7 @@ class _ProductTags extends StatelessWidget {
       textScaler: MediaQuery.textScalerOf(context),
     )..layout();
     final rowWidth =
-        measure.width + 4 * _ProductTag.horizontalPadding + _spacing;
+        measure.width + 4 * ProductTag.horizontalPadding + _spacing;
     measure.dispose();
 
     return LayoutBuilder(
@@ -126,44 +121,14 @@ class _ProductTags extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: _spacing,
           children: [
-            _ProductTag(label: age, color: AppColors.cream),
-            _ProductTag(
+            ProductTag(label: age, color: AppColors.cream),
+            ProductTag(
               label: status,
               color: available ? AppColors.lightMint : AppColors.lightPink,
             ),
           ],
         );
       },
-    );
-  }
-}
-
-class _ProductTag extends StatelessWidget {
-  const _ProductTag({required this.label, required this.color});
-
-  static const horizontalPadding = 5.0;
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: horizontalPadding,
-          vertical: 3,
-        ),
-        child: Text(
-          label,
-          style: Theme.of(context).textTheme.labelSmall
-              ?.copyWith(color: AppColors.text),
-        ),
-      ),
     );
   }
 }

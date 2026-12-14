@@ -44,6 +44,10 @@ class _AdminProductsScreenState extends State<AdminProductsScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFFA33D46),
+              foregroundColor: Colors.white,
+            ),
             child: const Text('Obriši'),
           ),
         ],

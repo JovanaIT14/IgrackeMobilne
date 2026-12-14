@@ -20,14 +20,6 @@ class CartProvider extends ChangeNotifier {
 
   List<CartItemModel> get items => List.unmodifiable(_items.values);
 
-  int get itemCount {
-    var count = 0;
-    for (final item in _items.values) {
-      count += item.quantity;
-    }
-    return count;
-  }
-
   double get totalPrice {
     var total = 0.0;
     for (final item in _items.values) {

@@ -13,7 +13,7 @@ class OrderStatusBadge extends StatelessWidget {
     final Color background;
     switch (status) {
       case OrderStatus.pending:
-        background = AppColors.cream;
+        background = AppColors.lightYellow;
         break;
       case OrderStatus.processing:
         background = AppColors.lightLavender;

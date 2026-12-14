@@ -5,6 +5,7 @@ import '../constants/product_categories.dart';
 import '../models/product_model.dart';
 import '../utils/price_formatter.dart';
 import 'local_asset_visual.dart';
+import 'product_tag.dart';
 
 class AdminProductCard extends StatelessWidget {
   const AdminProductCard({
@@ -21,16 +22,17 @@ class AdminProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final soldOut = product.stockQuantity == 0;
     final category = ProductCategory.fromLabel(product.category);
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(10),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox.square(
-              dimension: 64,
+              dimension: 84,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: ColoredBox(
@@ -55,28 +57,35 @@ class AdminProductCard extends StatelessWidget {
                 children: [
                   Text(product.title, style: text.titleMedium),
                   Text(product.category),
-                  Text(formatPrice(product.price), style: text.labelLarge),
                   Text(
-                    product.stockQuantity == 0
+                    formatPrice(product.price),
+                    style: text.labelLarge?.copyWith(color: AppColors.purple),
+                  ),
+                  ProductTag(
+                    label: soldOut
                         ? 'Rasprodato'
                         : 'Na stanju: ${product.stockQuantity}',
-                  ),
-                  Wrap(
-                    children: [
-                      IconButton(
-                        tooltip: 'Izmijeni',
-                        onPressed: onEdit,
-                        icon: const Icon(Icons.edit_outlined),
-                      ),
-                      IconButton(
-                        tooltip: 'Obriši',
-                        onPressed: onDelete,
-                        icon: const Icon(Icons.delete_outline),
-                      ),
-                    ],
+                    color: soldOut ? AppColors.lightPink : AppColors.lightMint,
                   ),
                 ],
               ),
+            ),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  tooltip: 'Izmijeni',
+                  onPressed: onEdit,
+                  color: AppColors.purple,
+                  icon: const Icon(Icons.edit_outlined),
+                ),
+                IconButton(
+                  tooltip: 'Obriši',
+                  onPressed: onDelete,
+                  color: Theme.of(context).colorScheme.error,
+                  icon: const Icon(Icons.delete_outline),
+                ),
+              ],
             ),
           ],
         ),

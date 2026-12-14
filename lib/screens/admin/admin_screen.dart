@@ -53,7 +53,7 @@ class AdminScreen extends StatelessWidget {
         label: 'Rasprodato',
         value: soldOutCount,
         icon: Icons.remove_shopping_cart_outlined,
-        color: const Color(0xFFF8EEDC),
+        color: AppColors.lightYellow,
       ),
     ];
 
@@ -72,7 +72,7 @@ class AdminScreen extends StatelessWidget {
                   Text('Administratorski panel', style: text.headlineMedium),
                   const SizedBox(height: 6),
                   Text(
-                    'Dobro došli, ${user.currentUser!.fullName}.',
+                    'Dobro došli, ${user.currentUser!.fullName}!',
                     style: text.bodyLarge,
                   ),
                   const SizedBox(height: 24),
@@ -119,26 +119,20 @@ class AdminScreen extends StatelessWidget {
                     screen: AdminUsersScreen(),
                   ),
                   const SizedBox(height: 20),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: FilledButton.icon(
-                      onPressed: () => Navigator.of(context).push<void>(
-                        MaterialPageRoute(
-                          builder: (_) => const RootScreen(adminPreview: true),
-                        ),
+                  FilledButton.icon(
+                    onPressed: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute(
+                        builder: (_) => const RootScreen(adminPreview: true),
                       ),
-                      icon: const Icon(Icons.storefront_outlined),
-                      label: const Text('Pregled prodavnice'),
                     ),
+                    icon: const Icon(Icons.storefront_outlined),
+                    label: const Text('Pregled prodavnice'),
                   ),
                   const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: OutlinedButton.icon(
-                      onPressed: user.logout,
-                      icon: const Icon(Icons.logout),
-                      label: const Text('Odjavi se'),
-                    ),
+                  OutlinedButton.icon(
+                    onPressed: user.logout,
+                    icon: const Icon(Icons.logout),
+                    label: const Text('Odjavi se'),
                   ),
                 ],
               ),

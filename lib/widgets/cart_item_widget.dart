@@ -38,7 +38,7 @@ class CartItemWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox.square(
-              dimension: 72,
+              dimension: 84,
               child: Material(
                 color: AppColors.cream,
                 borderRadius: BorderRadius.circular(10),
@@ -100,7 +100,7 @@ class CartItemWidget extends StatelessWidget {
                     },
                   ),
                   Text(
-                    'Ukupno: ${formatPrice(product.price * item.quantity)}',
+                    'Iznos: ${formatPrice(product.price * item.quantity)}',
                     style: text.labelLarge,
                   ),
                 ],

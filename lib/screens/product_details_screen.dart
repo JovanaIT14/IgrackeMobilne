@@ -8,6 +8,7 @@ import '../providers/products_provider.dart';
 import '../providers/user_provider.dart';
 import '../utils/price_formatter.dart';
 import '../widgets/local_asset_visual.dart';
+import '../widgets/product_tag.dart';
 import '../widgets/quantity_selector.dart';
 import 'auth/login_screen.dart';
 
@@ -100,6 +101,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Card(
+                    color: AppColors.productImageBackground,
                     clipBehavior: Clip.antiAlias,
                     child: AspectRatio(
                       aspectRatio: 1.25,
@@ -134,17 +136,15 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     spacing: 12,
                     runSpacing: 6,
                     children: [
-                      Text(
-                        'Uzrast: ${product.ageGroup}',
-                        style: text.labelLarge,
+                      ProductTag(
+                        label: 'Uzrast: ${product.ageGroup}',
+                        color: AppColors.cream,
                       ),
-                      Text(
-                        available ? 'Na stanju' : 'Rasprodato',
-                        style: text.labelLarge?.copyWith(
-                          backgroundColor: available
-                              ? AppColors.lightMint
-                              : AppColors.lightPink,
-                        ),
+                      ProductTag(
+                        label: available ? 'Na stanju' : 'Rasprodato',
+                        color: available
+                            ? AppColors.lightMint
+                            : AppColors.lightPink,
                       ),
                     ],
                   ),
