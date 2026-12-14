@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => UserProvider(AuthService())),
         ChangeNotifierProvider(
           create: (context) => ProductsProvider(
-            DemoProductsService(),
+            LocalProductsService(),
             user: context.read<UserProvider>(),
           )..loadProducts(),
         ),

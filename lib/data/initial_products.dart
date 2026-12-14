@@ -1,6 +1,6 @@
 import '../models/product_model.dart';
 
-const demoProducts = <ProductModel>[
+const initialProducts = <ProductModel>[
   ProductModel(
     id: 'plush-bear',
     title: 'Plišani medvjedić',
