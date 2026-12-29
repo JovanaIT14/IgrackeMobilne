@@ -14,7 +14,7 @@ class CatalogProductGrid extends StatelessWidget {
       builder: (context, constraints) {
         const spacing = 12.0;
         final width = constraints.maxWidth;
-        final columns = width >= 900 ? 4 : (width >= 600 ? 3 : 2);
+        final columns = width >= 900 ? 4 : (width >= 600 ? 3 : 2);//prilagodjavanje sirine
         final columnWidth = (width - spacing * (columns - 1)) / columns;
 
         return Wrap(

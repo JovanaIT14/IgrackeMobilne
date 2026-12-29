@@ -27,7 +27,7 @@ class ProductCard extends StatelessWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => Navigator.of(context).push<void>(
+        onTap: () => Navigator.of(context).push<void>(//prelazimo na detalje
           MaterialPageRoute(
             builder: (_) => ProductDetailsScreen(productId: product.id),
           ),

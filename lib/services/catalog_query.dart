@@ -17,11 +17,13 @@ List<ProductModel> queryCatalog(
   final terms = query.toLowerCase().trim().split(RegExp(r'\s+'));
   final result = products.where((product) {
     if (category != null && product.category != category) return false;
+    //ucenje kroz igru
     if (promotion == CatalogPromotion.learning &&
         product.category != ProductCategory.educational.label &&
         product.category != ProductCategory.puzzles.label) {
       return false;
     }
+    //pronadji savrsen poklon
     if (promotion == CatalogPromotion.gifts && !product.isRecommended) {
       return false;
     }

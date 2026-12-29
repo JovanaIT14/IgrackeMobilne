@@ -30,6 +30,7 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
       for (final customer in user.customers) customer.id: customer.fullName,
     };
     final matching = <OrderModel>[];
+    //filtriranje po statusu 
     for (final order in orders) {
       if (_status != null && order.status != _status) continue;
 

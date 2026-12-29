@@ -65,6 +65,7 @@ class LocalAssetVisual extends StatelessWidget {
 
     final frameBuilder = radius != null || onLoaded != null ? buildFrame : null;
     final memory = bytes;
+    //sa uredjaja
     if (memory != null) {
       return Image.memory(
         memory,

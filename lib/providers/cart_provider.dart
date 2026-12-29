@@ -69,7 +69,7 @@ class CartProvider extends ChangeNotifier {
     _customerId = customerId;
     clear();
   }
-
+//uklanjanje proizvoda koje je administrator obrisao
   void _removeDeletedProducts() {
     final previousLength = _items.length;
     _items.removeWhere((id, _) => _products.findById(id) == null);

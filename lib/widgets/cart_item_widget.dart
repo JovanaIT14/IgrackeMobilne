@@ -88,6 +88,7 @@ class CartItemWidget extends StatelessWidget {
                     Text(
                       'Dostupno: ${product.stockQuantity}. Smanjite količinu.',
                     ),
+                    //mijenjanje kolicine u korpi
                   QuantitySelector(
                     quantity: item.quantity,
                     maxQuantity: product.stockQuantity,

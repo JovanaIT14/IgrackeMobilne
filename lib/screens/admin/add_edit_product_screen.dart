@@ -23,6 +23,7 @@ class AddEditProductScreen extends StatefulWidget {
 
 class _AddEditProductScreenState extends State<AddEditProductScreen> {
   final _form = GlobalKey<FormState>();
+  //automatsko popunjavanje forme prilikom izmjene proizvoda
   late final _title = TextEditingController(text: widget.product?.title);
   late final _description = TextEditingController(
     text: widget.product?.description,
